@@ -120,6 +120,8 @@ class Hub {
             publish();
         } else if (v[0] == 0x22) {
             frame(l, Arrays.copyOfRange(v, 1, v.length));
+        } else if (v[0] == 0x34 && l == active) {          // Games tab: game list / PC status
+            js.toJs("games", new String(v, 1, v.length - 1, StandardCharsets.UTF_8));
         } else if (v[0] == 0x32 && l == active) {          // the PC's YouTube login, for the YouTube tab
             js.toJs("ytcookies", new String(v, 1, v.length - 1, StandardCharsets.UTF_8));
         } else if (v[0] == 0x30 && l == active) {           // media: now playing / search results (JSON)
@@ -130,7 +132,7 @@ class Hub {
             String key = new String(v, 2, n, StandardCharsets.UTF_8);
             synchronized (images) {
                 images.put(key, Arrays.copyOfRange(v, 2 + n, v.length));
-                while (images.size() > 120) images.remove(images.keySet().iterator().next());
+                while (images.size() > 500) images.remove(images.keySet().iterator().next());
             }
             js.toJs("img", key);
         }

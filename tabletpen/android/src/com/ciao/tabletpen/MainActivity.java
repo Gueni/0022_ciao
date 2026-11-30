@@ -26,12 +26,13 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-public class MainActivity extends Activity implements Hub.Js {
+public class MainActivity extends Activity implements Hub.Js, TvView.Host {
     private static final String ORIGIN = "https://tabletpen.local";
 
     private WebView web;
     private FrameLayout root;
     private YouTubeView yt;
+    private TvView tv;
     private Hub hub;
     private Net net;
     private Ble ble;
@@ -73,6 +74,7 @@ public class MainActivity extends Activity implements Hub.Js {
         root.addView(web);
         setContentView(root);
         yt = new YouTubeView(this, root, hub);
+        tv = new TvView(this, root, this);
         web.loadUrl(ORIGIN + "/");
         web.setOnSystemUiVisibilityChangeListener(v -> {
             if ((v & View.SYSTEM_UI_FLAG_FULLSCREEN) == 0) web.postDelayed(this::immersive, 1500);
@@ -102,6 +104,8 @@ public class MainActivity extends Activity implements Hub.Js {
                 if (f == null) return new WebResourceResponse("image/jpeg", null, 404, "none", h, new ByteArrayInputStream(new byte[0]));
                 return new WebResourceResponse("image/jpeg", null, 200, "OK", h, new ByteArrayInputStream(f));
             }
+            if (path.startsWith("/ctl/") && path.matches("/ctl/[a-z0-9]+\\.jpg"))     // controller photos
+                return new WebResourceResponse("image/jpeg", null, 200, "OK", h, getAssets().open(path.substring(5)));
             if (path.equals("/") || path.equals("/pad.html"))
                 return new WebResourceResponse("text/html", "utf-8", 200, "OK", h, getAssets().open("pad.html"));
         } catch (Exception ignored) {}
@@ -124,7 +128,7 @@ public class MainActivity extends Activity implements Hub.Js {
 
     @Override
     public void onBackPressed() {
-        if (yt.back()) return;                     // YouTube tab: leave fullscreen / go back a page
+        if (yt.back() || tv.back()) return;        // YouTube / TV tab: leave fullscreen / go back a page
         moveTaskToBack(true);                      // keep running (and connected) in the background
     }
 
@@ -148,6 +152,12 @@ public class MainActivity extends Activity implements Hub.Js {
         super.onDestroy();
     }
 
+    /** TV tab: play was pressed on Netflix / Prime Video – let the page ask "Play on PC?". */
+    @Override
+    public void tvPlay(String url) {
+        toJs("tvplay", url);
+    }
+
     @Override
     public void toJs(final String type, final String data) {
         runOnUiThread(() -> web.evaluateJavascript(
@@ -159,6 +169,21 @@ public class MainActivity extends Activity implements Hub.Js {
         @JavascriptInterface
         public void youtube(final boolean show, final int leftPx, final int bottomPx) {
             runOnUiThread(() -> { yt.show(show, leftPx, bottomPx); if (!show) immersive(); });
+        }
+
+        @JavascriptInterface
+        public void tv(final boolean show, final String service, final int leftPx, final int bottomPx) {
+            runOnUiThread(() -> { tv.show(show, service, leftPx, bottomPx); if (!show) immersive(); });
+        }
+
+        @JavascriptInterface
+        public void tvNav(final String cmd) {
+            runOnUiThread(() -> tv.nav(cmd));
+        }
+
+        @JavascriptInterface
+        public String tvUrl() {
+            return tv.currentUrl();
         }
 
         @JavascriptInterface

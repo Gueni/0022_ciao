@@ -120,6 +120,8 @@ class Core:
         self.screen = None          # appscreen.AppScreen (media screen), if the virtual display driver is there
         self.paint = None           # paint.Paint
         self.yt = None              # ytsync.YtSync: the PC side of the YouTube tab (sound on the PC)
+        self.game_subs = set()      # links whose tablet has the Games tab open
+        self._covers_sent = {}      # link -> game cover keys already on the tablet
         self.mode = "pen"           # pen: main screen | paint: Paint's canvas | app: the media screen
         self._tls = threading.local()
         self.rect = None
@@ -412,8 +414,84 @@ class Core:
             elif a == "yt_signin" and self.yt:
                 await asyncio.to_thread(self.yt.show_for_signin)
                 await link.send(b"" + json.dumps({"toast": "Sign in to YouTube on the PC once – the tablet then uses that account"}).encode())
+            # ---- Games tab
+            elif a == "games":
+                import games
+                lst = await asyncio.to_thread(games.all_games)
+                await link.send_big(b"\x34" + json.dumps({"t": "games", "games": lst}).encode())
+                self._covers = {g["k"]: g.get("cover") for g in lst if g.get("k")}
+                self._covers_sent.pop(link, None)                 # the tablet may have restarted: send them all
+                asyncio.get_running_loop().create_task(self._send_covers(link, lst))
+            elif a == "cover":                                    # a cover the tablet doesn't have (any more)
+                k = str(req.get("k", ""))
+                c = getattr(self, "_covers", {}).get(k)
+                if c:
+                    import games
+                    jpg = await asyncio.to_thread(games.cover_bytes, c)
+                    await link.send_big(b"\x31" + bytes([len(k.encode())]) + k.encode() + jpg)
+            elif a == "tv_play":
+                import tv
+                await asyncio.to_thread(tv.play, str(req.get("url", "")))
+                await link.send(b"" + json.dumps({"toast": "Playing on the PC"}).encode())
+            elif a == "bigpicture":
+                import games
+                on = await asyncio.to_thread(games.toggle_big_picture)
+                await link.send(b"\x10" + json.dumps({"toast": "Opening Steam Big Picture…" if on else "Leaving Big Picture…"}).encode())
+            elif a == "game_sub":
+                if req.get("on"):
+                    self.game_subs.add(link)
+                    if not getattr(self, "_games_task", None) or self._games_task.done():
+                        self._games_task = asyncio.get_running_loop().create_task(self._games_loop())
+                else:
+                    self.game_subs.discard(link)
+            elif a == "launch":
+                import games
+                await asyncio.to_thread(games.launch, req.get("src"), req.get("id"), bool(req.get("install")))
+                await link.send(b"\x10" + json.dumps({"toast": f"Starting {str(req.get('name', 'the game'))[:60]} on the PC…"}).encode())
+            elif a == "open":
+                import games
+                await asyncio.to_thread(games.open_launcher, req.get("what"))
+            elif a == "rumble":
+                import games
+                await asyncio.to_thread(games.rumble, int(req.get("slot", 0)))
+            elif a == "capture":
+                import games
+                await asyncio.to_thread(games.capture, req.get("what"))
+                await link.send(b"\x10" + json.dumps({"toast": "Saved by Xbox Game Bar (Videos › Captures)"}).encode())
         except Exception as e:
             log(f"[tab] {a}: {e}")
+
+    async def _send_covers(self, link, lst):
+        """Each game's artwork (Steam's own local copy / Epic's cover), once per connection."""
+        import games
+        sent = self._covers_sent.setdefault(link, set())
+        for g in lst:
+            k, c = g.get("k"), g.get("cover")
+            if not k or not c or k in sent or link not in self.links:
+                continue
+            try:
+                jpg = await asyncio.to_thread(games.cover_bytes, c)
+                kb = k.encode()
+                await link.send_big(b"\x31" + bytes([len(kb)]) + kb + jpg)
+                sent.add(k)
+            except Exception as e:
+                log(f"[games] cover {g.get('name')}: {e}")
+
+    async def _games_loop(self):
+        """While the Games tab is open: PC status + controllers every 2 s."""
+        import games
+        while self.game_subs:
+            try:
+                st = await asyncio.to_thread(games.status)
+                data = b"\x34" + json.dumps(st).encode()
+                for l in list(self.game_subs):
+                    if l in self.links and l.active:
+                        await l.send_big(data)
+                    elif l not in self.links:
+                        self.game_subs.discard(l)
+            except Exception as e:
+                log(f"[games] {e}")
+            await asyncio.sleep(2)
 
     async def _json_cmd(self, link, t, req):
         if t == 0x0C:                                         # Paint toolbar

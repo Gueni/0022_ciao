@@ -8,6 +8,8 @@ BT="$T/sdk/build-tools/34.0.0"; AJ="$T/sdk/platforms/android-29/android.jar"
 w() { cygpath -w "$1"; }
 rm -rf build; mkdir -p build/classes build/gen assets
 cp ../pad.html assets/pad.html
+cp ../tv_watch.js assets/tv_watch.js
+cp ../ctl/*.jpg assets/
 "$BT/aapt2.exe" compile --dir res -o build/res.zip
 "$BT/aapt2.exe" link -o build/unsigned.apk -I "$AJ" --manifest AndroidManifest.xml -A assets \
   --java build/gen --min-sdk-version 24 --target-sdk-version 29 build/res.zip

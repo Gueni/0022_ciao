@@ -11,11 +11,55 @@
     font: 14px/1.35 system-ui, sans-serif; touch-action: none; overscroll-behavior: none; }
   #bar { position: fixed; left: 0; top: 0; bottom: 0; width: var(--bar); display: flex; flex-direction: column;
     align-items: center; gap: 4px; padding: 6px 0; background: #0b0b0d; border-right: 1px solid #222; z-index: 5; overflow-y: auto; }
-  #bar button { flex: none; width: 52px; height: 52px; border: 0; border-radius: 10px; background: var(--btn); color: var(--fg);
+  #bar button { flex: none; width: 52px; height: 48px; border: 0; border-radius: 10px; background: var(--btn); color: var(--fg);
     font-size: 21px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; position: relative; }
   #bar button small { font-size: 9px; color: var(--dim); }
   #bar button svg { display: block; margin-bottom: 2px; }
-  #bar .ytnav { display: none; height: 44px; background: #2a1215; }
+  #bar .ytnav { display: none; height: 40px; background: #2a1215; }
+  #bar .tvnav { display: none; height: 40px; background: #1d1430; }
+  body.tv #bar .tvnav { display: flex; }
+  #tvPick .card { width: min(720px, 92vw); }
+  .tvsvc { display: flex; gap: 14px; }
+  .tvsvc button { flex: 1; height: 150px; border: 0; border-radius: 18px; font-size: 30px; font-weight: 800; color: #fff; }
+  .tvsvc .nf { background: #000; color: #e50914; letter-spacing: 2px; border: 2px solid #2a2a2a; }
+  .tvsvc .pv { background: linear-gradient(135deg, #00a8e1, #1a3c8a); }
+  .tvsvc small { display: block; font-size: 13px; font-weight: 400; color: #cfd3da; margin-top: 6px; letter-spacing: 0; }
+  /* scores */
+  #scores .card { width: min(1100px, 96vw); height: 94vh; max-height: none; display: flex; flex-direction: column; padding: 14px 16px; }
+  #scores .scroll { flex: 1; overflow: auto; touch-action: pan-x pan-y; }
+  .sgames { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .sgames button { border: 2px solid transparent; border-radius: 14px; background: #1f1f25; color: var(--fg); padding: 14px 10px; text-align: left; }
+  .sgames button b { display: block; font-size: 17px; } .sgames button span { color: var(--dim); font-size: 12px; }
+  .sgames button.on { border-color: var(--acc); background: #1b2a3d; }
+  .srow { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .srow label { color: var(--dim); min-width: 120px; }
+  .srow input[type=text], .srow input[type=number] { height: 44px; border-radius: 10px; border: 1px solid #333; background: #101014;
+    color: var(--fg); padding: 0 12px; font-size: 16px; -webkit-user-select: text; user-select: text; outline: none; }
+  .srow input[type=text] { flex: 1; min-width: 140px; }
+  .srow input[type=number] { width: 120px; }
+  .sbtn { border: 0; border-radius: 12px; background: var(--btn); color: var(--fg); height: 44px; padding: 0 16px; font-size: 15px; }
+  .sbtn.go { background: var(--acc); color: #fff; font-weight: 600; }
+  .sbtn.big { height: 52px; font-size: 17px; padding: 0 22px; }
+  .sdot { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff3; flex: none; }
+  .spal { display: flex; gap: 6px; flex-wrap: wrap; }
+  .spal button { width: 30px; height: 30px; border-radius: 50%; border: 2px solid transparent; }
+  .spal button.on { border-color: #fff; }
+  .stable { border-collapse: separate; border-spacing: 0; min-width: 100%; font-size: 17px; }
+  .stable th, .stable td { padding: 10px 12px; text-align: center; border-bottom: 1px solid #2a2a31; white-space: nowrap; }
+  .stable th { position: sticky; top: 0; background: #18181d; z-index: 1; }
+  .stable th i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+  .stable td.rn { color: var(--dim); font-size: 13px; }
+  .stable tr.rd:active td { background: #24242b; }
+  .stable tfoot td { position: sticky; bottom: 0; background: #1f1f25; font-weight: 800; font-size: 22px; border-top: 2px solid #3a3a44; }
+  .stable tfoot td.lead { color: #f0b429; }
+  .swin { background: linear-gradient(135deg, #2b2410, #1f1f25); border: 1px solid #f0b42966; border-radius: 14px; padding: 12px 16px;
+    margin-bottom: 12px; font-size: 18px; }
+  .sentry { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 6px 0 14px; }
+  .sentry div { background: #1f1f25; border-radius: 12px; padding: 10px; display: flex; align-items: center; gap: 8px; }
+  .sentry b { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sentry input { width: 96px; height: 46px; border-radius: 10px; border: 1px solid #333; background: #101014; color: var(--fg);
+    font-size: 20px; text-align: center; -webkit-user-select: text; user-select: text; outline: none; }
+  .sentry .pm { width: 40px; height: 46px; border: 0; border-radius: 10px; background: var(--btn); color: var(--fg); font-size: 18px; }
   body.yt #bar .ytnav { display: flex; }
   #bar button.on { background: var(--acc); color: #fff; }
   #bar button.on small { color: #e6f1ff; }
@@ -134,6 +178,78 @@
   .launch button small { display: block; font-weight: 400; color: var(--dim); font-size: 12px; margin-top: 2px; }
   .launch button.yt { background: linear-gradient(135deg, #3a1214, #1f1f25 70%); }
   .launch button.sp { background: linear-gradient(135deg, #10301c, #1f1f25 70%); }
+  #ask { z-index: 30; }
+  /* games tab */
+  #games .card { width: min(1100px, 96vw); height: 94vh; max-height: none; display: flex; flex-direction: column; padding: 14px 16px; }
+  #games .scroll { flex: 1; overflow-y: auto; touch-action: pan-y; padding-right: 2px; }
+  .glaunch { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .glaunch button { flex: 1 0 auto; border: 0; border-radius: 12px; padding: 12px 14px; font-size: 15px; font-weight: 600;
+    color: #fff; display: flex; align-items: center; gap: 8px; justify-content: center; }
+  .gl-steam { background: linear-gradient(135deg, #1b2838, #2a475e); }
+  .gl-bp { background: linear-gradient(135deg, #0e1c2b, #1a9fff55); }
+  .gl-bp.on { background: linear-gradient(135deg, #1a9fff, #0b5fa8); box-shadow: 0 0 0 2px #8fd0ff inset; }
+  .gl-cap { background: #1f1f25; font-weight: 500 !important; }
+  .gstat { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .gs { background: #1f1f25; border-radius: 12px; padding: 10px 12px; }
+  .gs b { display: block; font-size: 20px; }
+  .gs span { color: var(--dim); font-size: 12px; }
+  .gs i { display: block; height: 5px; border-radius: 3px; background: #2a2a31; margin-top: 6px; overflow: hidden; }
+  .gs i u { display: block; height: 100%; background: var(--acc); text-decoration: none; }
+  .gs.hot i u { background: #e5484d; } .gs.warm i u { background: #f0b429; }
+  .gfront { color: var(--dim); font-size: 12px; margin: -4px 2px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gpads { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .gpad { background: #1f1f25; border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; }
+  .gpad .ic { font-size: 26px; }
+  .gpad .t { flex: 1; min-width: 0; } .gpad .t b { display: block; } .gpad .t span { color: var(--dim); font-size: 12px; }
+  .gpad .bar { height: 6px; border-radius: 3px; background: #2a2a31; margin-top: 5px; overflow: hidden; }
+  .gpad .bar u { display: block; height: 100%; background: var(--ok); }
+  .gpad .bar u.low { background: #e5484d; } .gpad .bar u.mid { background: #f0b429; }
+  .gpad button { border: 0; border-radius: 10px; background: var(--btn); color: var(--fg); height: 38px; padding: 0 12px; font-size: 13px; }
+  .ggrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .gt { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 2 / 3; background: #1f1f25; }
+  .gt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; visibility: hidden; }
+  .gt .big { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 700; text-align: center; padding: 10px; }
+  .gt .nm { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 8px 7px; font-size: 13px; font-weight: 600;
+    background: linear-gradient(transparent, #000c); }
+  .gt .src { position: absolute; top: 6px; left: 6px; font-size: 10px; padding: 2px 6px; border-radius: 6px; background: #000a; color: #ddd; }
+  .gt.epic { background: linear-gradient(160deg, #2b2b2b, #111); display: flex; align-items: center; justify-content: center; }
+  .gt.epic .big { font-size: 22px; font-weight: 700; text-align: center; padding: 10px; }
+  .gt:active { transform: scale(.97); }
+  .gtabs { display: flex; gap: 6px; margin-right: 12px; }
+  .gtabs button { border: 0; border-radius: 10px; padding: 9px 16px; background: var(--btn); color: var(--fg); font-size: 15px; }
+  .gtabs button.on { background: var(--acc); color: #fff; }
+  .gpage { display: none; } .gpage.show { display: block; }
+  .glib { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+  .glib .menu { border: 0; border-radius: 12px; background: var(--btn); color: var(--fg); height: 46px; padding: 0 16px; font-size: 15px; }
+  .glib input { flex: 1; min-width: 160px; height: 46px; border-radius: 12px; border: 1px solid #333; background: #101014; color: var(--fg);
+    padding: 0 14px; font-size: 16px; -webkit-user-select: text; user-select: text; outline: none; }
+  .gt .meta2 { display: block; font-weight: 400; font-size: 11px; color: #cfd3da; margin-top: 2px; }
+  .gt .hrs { position: absolute; top: 6px; right: 6px; font-size: 11px; padding: 2px 7px; border-radius: 6px; background: #000b; color: #fff; }
+  .gt.off img { filter: grayscale(.85) brightness(.55); }
+  .gt.off .src { background: #1a9fff; color: #fff; }
+  .cpads { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .cpad { background: #1f1f25; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .cpad img { width: 100%; max-width: 300px; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border-radius: 14px; padding: 8px; }
+  .sentry div.sel { outline: 3px solid var(--acc); }
+  .sentry .ex { flex: 1; min-width: 0; font-size: 20px; text-align: right; color: var(--fg); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .sentry .res { min-width: 60px; text-align: right; font-weight: 800; font-size: 22px; color: #f0b429; }
+  .skeys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-width: 620px; margin: 4px 0 12px; }
+  .skeys button { height: 58px; border: 0; border-radius: 12px; background: var(--btn); color: var(--fg); font-size: 24px; font-weight: 600; }
+  .skeys button.op { background: #24364d; } .skeys button.nx { background: #1f9d55; color: #fff; font-size: 17px; }
+  .pcsec { color: var(--dim); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; margin: 14px 2px 8px; }
+  .gs small { display: block; color: var(--dim); font-size: 11px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tops { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tops > div { background: #1f1f25; border-radius: 12px; padding: 10px 12px; }
+  .tops b { display: block; margin-bottom: 6px; }
+  .tops p { display: flex; margin: 4px 0; font-size: 14px; } .tops p span { flex: 1; } .tops p i { color: var(--dim); font-style: normal; }
+  .cpad b { font-size: 17px; } .cpad span { color: var(--dim); font-size: 13px; }
+  .cpad .bar { width: 100%; height: 10px; border-radius: 5px; background: #2a2a31; overflow: hidden; }
+  .cpad .bar u { display: block; height: 100%; background: var(--ok); }
+  .cpad .bar u.low { background: #e5484d; } .cpad .bar u.mid { background: #f0b429; }
+  .cpad .pc { font-size: 22px; font-weight: 700; }
+  .cpad button { border: 0; border-radius: 10px; background: var(--btn); color: var(--fg); height: 40px; padding: 0 16px; font-size: 14px; }
+  .ghead { color: var(--dim); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; margin: 6px 2px 8px; }
   .mnote { color: var(--dim); padding: 18px 6px; line-height: 1.6; }
   .mnote button { border: 0; border-radius: 10px; background: var(--acc); color: #fff; padding: 10px 16px; font-size: 14px; margin-top: 8px; }
   .qhead { color: var(--dim); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; margin: 12px 4px 4px; }
@@ -156,6 +272,13 @@
   <button id="bYT"><svg viewBox="0 0 28 20" width="30" height="22"><rect width="28" height="20" rx="5" fill="#FF0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><small>youtube</small></button>
   <button id="bYtBack" class="ytnav">◀<small>back</small></button>
   <button id="bYtHome" class="ytnav">⌂<small>home</small></button>
+  <button id="bNF"><svg viewBox="0 0 24 24" width="28" height="28"><rect width="24" height="24" rx="5" fill="#000"/><path d="M7.2 3.5h3l3.6 10V3.5h3v17h-2.9L10.2 10.3v10.2h-3z" fill="#E50914"/></svg><small>netflix</small></button>
+  <button id="bPV"><svg viewBox="0 0 24 24" width="28" height="28"><rect width="24" height="24" rx="5" fill="#00A8E1"/><text x="12" y="11.2" font-size="7" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">prime</text><text x="12" y="17" font-size="5.2" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">video</text><path d="M6.5 18.8 Q12 21.6 17.5 18.8" stroke="#fff" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg><small>prime</small></button>
+  <button id="bTvBack" class="tvnav">◀<small>back</small></button>
+  <button id="bTvHome" class="tvnav">⌂<small>home</small></button>
+  <button id="bTvPC" class="tvnav">▶<small>on PC</small></button>
+  <button id="bGames"><svg viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="12" fill="#171a21"/><circle cx="15.6" cy="8.6" r="3.7" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="15.6" cy="8.6" r="1.6" fill="#fff"/><path d="M7.6 15.6 L13 11" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/><circle cx="7.9" cy="15.6" r="2.7" fill="#fff"/><circle cx="7.9" cy="15.6" r="1.2" fill="#171a21"/></svg><small>steam</small></button>
+  <button id="bScores">🃏<small>scores</small></button>
   <button id="bShot">📸<small>shot</small></button>
   <button id="bSet">⚙<small>settings</small></button>
   <div class="sp"></div>
@@ -284,7 +407,12 @@
     <li>Opens Windows Paint on the PC and shows its canvas here. Tools, shapes, colors and size on the bar act in Paint live.</li>
     <li>Draw with the pen (pressure works) or a finger. 🗑️ clears the canvas, 💾 saves.</li>
   </ul>
+  <h3>Credits</h3>
+  <ul class="tips"><li>Controller photos from Wikimedia Commons: DualSense – Viper polo (CC BY-SA 4.0); DualShock 4 –
+    Sebastiaan Broekhoven / ITEagle Europe (CC BY-SA 4.0); Xbox controller – Evan-Amos (public domain).</li></ul>
   <h3>YouTube</h3>
+  <div class="set"><span>Signed out, or Google says there's a problem with cookies? Start the YouTube sign-in fresh.</span>
+    <button class="x" id="ytSignin" style="width:auto;padding:0 14px;font-size:14px;background:#b3261e;color:#fff">Sign in again</button></div>
   <ul class="tips">
     <li><b>YouTube</b> runs right on the tablet (smooth, instant), muted – the PC plays the same video in sync, so the sound comes from the PC. Fullscreen and the back button work. Tap the tab again to go back.</li>
     <li>Signed in: use <b>Sign in to YouTube (for the tablet)</b> in the PC's tray menu once; the tablet then uses that account.</li>
@@ -311,6 +439,52 @@
     <button id="askNo" class="x" style="flex:1;width:auto;font-size:15px">Cancel</button>
     <button id="askYes" class="x" style="flex:1;width:auto;font-size:15px;background:#b3261e;color:#fff"></button>
   </div>
+</div></div>
+<div id="games" class="sheet"><div class="card">
+  <header>
+    <div class="gtabs"><button data-gp="lib" class="on">🎮 Library</button><button data-gp="pads">Controllers</button><button data-gp="pc">PC</button></div>
+    <h2></h2><button class="x" id="gClose" aria-label="Close">✕</button>
+  </header>
+  <div class="scroll">
+    <div class="gpage show" id="gp-lib">
+      <div class="glaunch">
+        <button class="gl-steam" data-launch="steam">Steam</button>
+        <button class="gl-bp" id="gBP">🎮 Big Picture</button>
+      </div>
+      <div class="glib">
+        <button class="menu" id="gWhich">☰ Installed</button>
+        <input id="gFind" type="search" placeholder="Find a game" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div class="ggrid" id="gGrid"><div class="mnote">Loading your Steam library…</div></div>
+    </div>
+    <div class="gpage" id="gp-pads">
+      <div class="cpads" id="gPads"><div class="mnote">Looking for controllers on the PC…</div></div>
+    </div>
+    <div class="gpage" id="gp-pc">
+      <div id="gStat"></div>
+      <div class="glaunch">
+        <button class="gl-cap" data-cap="clip">⏺ Save last 30 s</button>
+        <button class="gl-cap" data-cap="shot">📷 Game screenshot</button>
+      </div>
+    </div>
+  </div>
+</div></div>
+    <div class="ghead">Your games</div>
+    <div class="ggrid" id="gGrid"><div class="mnote">Loading your Steam and Epic games…</div></div>
+  </div>
+</div></div>
+<div id="tvPick" class="sheet"><div class="card">
+  <header><h2>📺 What do you want to watch?</h2><button class="x" id="tvPickClose" aria-label="Close">✕</button></header>
+  <div class="tvsvc">
+    <button class="nf" data-svc="netflix">NETFLIX<small>Browse here, play on the PC</small></button>
+    <button class="pv" data-svc="prime">prime video<small>Browse here, play on the PC</small></button>
+  </div>
+  <div class="help">Sign in once in each. When you press play, it asks "Play on PC?" and starts there in fullscreen – nothing plays on the tablet.</div>
+</div></div>
+
+<div id="scores" class="sheet"><div class="card">
+  <header><h2 id="sTitle">🃏 Scores</h2><button class="x" id="sClose" aria-label="Close">✕</button></header>
+  <div class="scroll" id="sBody"></div>
 </div></div>
 <div id="toast"></div>
 
@@ -348,7 +522,10 @@ function layout() {
   $('bPaint').classList.toggle('on', mode === 'paint');
   $('bYT').classList.toggle('on', ytOpen);
   document.body.classList.toggle('yt', ytOpen);
-  if (ytOpen) ytPlace();
+  $('bNF').classList.toggle('on', tvOpen && tvSvc === 'netflix');
+  $('bPV').classList.toggle('on', tvOpen && tvSvc === 'prime');
+  document.body.classList.toggle('tv', tvOpen);
+  if (ytOpen || tvOpen) ytPlace();
   for (const b of document.querySelectorAll('#abar [data-app]')) b.classList.toggle('on', b.dataset.app === appName);
   const pw = pad.clientWidth, ph = pad.clientHeight, a = target.w / target.h;
   let w = pw, h = pw / a;
@@ -428,6 +605,10 @@ window.onNative = (type, data) => {
     onFrame(data);
   } else if (type === 'media') {
     onMedia(JSON.parse(data));
+  } else if (type === 'games') {
+    onGames(JSON.parse(data));
+  } else if (type === 'tvplay') {
+    tvOffer(data);
   } else if (type === 'ytcookies') {
     try { N.setYtCookies(data); } catch (e) {}
   } else if (type === 'img') {
@@ -468,6 +649,17 @@ function nextFrame() {
 }
 
 // ---------------------------------------------------------------- sheet
+// close every other tab / panel (YouTube, TV, Games, Scores, Paint, sheets) – `keep` stays
+function closeAll(keep) {
+  if (keep !== 'yt' && keep !== 'tv' && (ytOpen || tvOpen)) tabShow(null);
+  if (keep !== 'games' && gOpen) openGames(false);
+  if (keep !== 'scores' && $('scores').classList.contains('show')) openScores(false);
+  if (keep !== 'link') $('sheet').classList.remove('show');
+  if (keep !== 'set') $('setSheet').classList.remove('show');
+  $('tvPick').classList.remove('show');
+  if (typeof mOpen !== 'undefined' && mOpen) openMedia(false);
+  if (keep !== 'paint' && mode === 'paint') setMode('pen');
+}
 function showSheet(on) { $('sheet').classList.toggle('show', on); if (on) render(); }
 $('close').addEventListener('click', () => showSheet(false));
 $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) showSheet(false); });
@@ -653,11 +845,15 @@ document.addEventListener('contextmenu', e => e.preventDefault());
 
 // ---------------------------------------------------------------- remote control: keys & keyboard
 // a big, tablet-friendly "are you sure?" (the WebView has no built-in confirm dialog)
-function ask(text, sub, yes) {
+function ask(text, sub, yes, color) {
   return new Promise(res => {
     $('askText').textContent = text; $('askSub').textContent = sub || ''; $('askYes').textContent = yes || 'OK';
+    $('askYes').style.background = color || '#b3261e';
+    // the YouTube / TV views sit above this page: step them aside while asking, or the question is hidden
+    const hid = ytOpen || tvOpen;
+    if (hid) { try { N.youtube(false, 0, 0); } catch (e) {} try { N.tv(false, tvSvc || 'netflix', 0, 0); } catch (e) {} }
     $('ask').classList.add('show');
-    const done = v => { $('ask').classList.remove('show'); $('askYes').onclick = $('askNo').onclick = $('ask').onclick = null; res(v); };
+    const done = v => { $('ask').classList.remove('show'); $('askYes').onclick = $('askNo').onclick = $('ask').onclick = null; if (hid) ytPlace(); res(v); };
     $('askYes').onclick = () => done(true);
     $('askNo').onclick = () => done(false);
     $('ask').onclick = e => { if (e.target === $('ask')) done(false); };
@@ -815,7 +1011,7 @@ $('media').addEventListener('click', e => { if (e.target === $('media')) openMed
 const jsend = (t, o) => { if (ready()) sendBytes(new TextEncoder().encode(String.fromCharCode(t) + JSON.stringify(o))); };
 function sendMode() { jsend(13, { mode, app: appName }); }
 function setMode(m, app) {
-  if (m !== 'pen' && ytOpen) { ytOpen = false; ytPlace(); cmd(5); }
+  if (m !== 'pen' && (ytOpen || tvOpen)) { ytOpen = tvOpen = false; ytPlace(); cmd(5); }
   if (app) { appName = app; store.set('app', app); }
   mode = m;
   clearInk(); bgx.clearRect(0, 0, bg.width, bg.height);
@@ -861,42 +1057,384 @@ $('aOff').addEventListener('click', () => { jsend(13, { a: 'off' }); mode = 'pen
 
 // ---------------------------------------------------------------- toolbar
 const tap = (id, fn) => $(id).addEventListener('click', fn);
-tap('bLink', () => showSheet(true));
+tap('bLink', () => { const on = $('sheet').classList.contains('show'); closeAll('link'); showSheet(!on); });
 tap('bDock', () => { dockOpen = !dockOpen; store.set('dock', dockOpen ? '1' : '0'); if (!dockOpen) kbd.blur(); layout(); });
 tap('bShot', screenshot);
 // ---------------------------------------------------------------- YouTube tab
 // YouTube: the touch-friendly YouTube runs right here (smooth video, instant touches), muted; the PC
 // plays the same video in sync, so the sound comes from the PC.
 let ytOpen = false, ytAskedCookies = false;
+let tvOpen = false, tvSvc = store.get('tv', '');
 function ytPlace() {
   const d = devicePixelRatio || 1, left = Math.round(64 * d), bottom = dockOpen ? Math.round($('dock').offsetHeight * d) : 0;
   try { N.youtube(ytOpen, left, bottom); } catch (e) {}
+  try { N.tv(tvOpen, tvSvc || 'netflix', left, bottom); } catch (e) {}
 }
-function tabShow(which) {                           // 'yt' | null (back to the PC screen)
-  const wasOpen = ytOpen;
-  ytOpen = which === 'yt';
+function tabShow(which) {                           // 'yt' | 'tv' | null (back to the PC screen)
+  const wasOpen = ytOpen || tvOpen;
+  ytOpen = which === 'yt'; tvOpen = which === 'tv';
+  if (which && typeof gOpen !== 'undefined' && gOpen) openGames(false);
+  if (which) $('scores').classList.remove('show');
   if (which && mode !== 'pen') setMode('pen');
   if (which) {
     cmd(6);                                         // no PC preview needed behind it
-    if (ytOpen && !ytAskedCookies) { ytAskedCookies = true; jsend(15, { a: 'yt_cookies' }); }   // use the PC's sign-in
   } else if (wasOpen) { cmd(5); sendSize(); }
   ytPlace();
   layout();
 }
 function ytShow(on) { tabShow(on ? 'yt' : null); }
-tap('bYT', () => tabShow(ytOpen ? null : 'yt'));
+tap('bYT', () => { if (ytOpen) return tabShow(null); closeAll('yt'); tabShow('yt'); });
+
+// ---------------------------------------------------------------- TV tab (Netflix / Prime Video)
+function tvPick() { if (ytOpen || tvOpen) { try { N.tv(false, tvSvc || 'netflix', 0, 0); N.youtube(false, 0, 0); } catch (e) {} } $('tvPick').classList.add('show'); }
+for (const b of document.querySelectorAll('#tvPick [data-svc]')) b.addEventListener('click', () => {
+  tvSvc = b.dataset.svc; store.set('tv', tvSvc);
+  $('tvPick').classList.remove('show');
+  tvOpen = false; tabShow('tv');
+});
+tap('tvPickClose', () => { $('tvPick').classList.remove('show'); if (ytOpen || tvOpen) ytPlace(); });
+$('tvPick').addEventListener('click', e => { if (e.target === $('tvPick')) $('tvPick').classList.remove('show'); });
+function openTv(svc) {                            // Netflix / Prime Video buttons
+  if (tvOpen && tvSvc === svc) return tabShow(null);
+  closeAll('tv');
+  tvSvc = svc; store.set('tv', svc);
+  tvOpen = false; tabShow('tv');
+}
+tap('bNF', () => openTv('netflix'));
+tap('bPV', () => openTv('prime'));
+tap('bTvBack', () => { try { N.tvNav('back'); } catch (e) {} });
+tap('bTvHome', () => { try { N.tvNav('home'); } catch (e) {} });
+tap('bTvPC', () => { let u = ''; try { u = N.tvUrl(); } catch (e) {} tvOffer(u); });
+let tvAsking = false;
+async function tvOffer(url) {
+  if (!url || tvAsking) return;
+  tvAsking = true;
+  const ok = await ask('Play on PC?', 'It opens on the PC in fullscreen. (Pick a title or episode first if you are on a list.)', '▶ Play on PC', '#1f9d55');
+  tvAsking = false;
+  if (ok) jsend(15, { a: 'tv_play', url });
+}
+
+// ---------------------------------------------------------------- Scores tab (card games)
+const SCORE_GAMES = [
+  { id: 'kabu', name: 'KABU', low: true, target: 100, n: 4, note: 'Lowest total wins · ends at the target' },
+  { id: 'chkobba', name: 'Chkobba', low: false, target: 21, n: 2, teams: true, note: 'First to the target wins' },
+  { id: 'rami', name: 'Rami (Rummy)', low: true, target: 100, n: 4, note: 'Penalty points · lowest wins' },
+  { id: 'belote', name: 'Belote / Coinche', low: false, target: 1001, n: 2, teams: true, note: 'Two teams · first to 1001' },
+  { id: 'uno', name: 'UNO', low: false, target: 500, n: 4, note: 'Round winner scores · first to 500' },
+  { id: 'hearts', name: 'Hearts', low: true, target: 100, n: 4, note: 'Ends at 100 · lowest wins' },
+  { id: 'scopa', name: 'Scopa', low: false, target: 11, n: 2, note: 'First to 11' },
+  { id: 'custom', name: 'Custom game', low: false, target: 0, n: 4, note: 'Your own rules' },
+];
+const PALETTE = ['#e5484d', '#3e8ed0', '#46a758', '#f0b429', '#a855f7', '#ec4899', '#14b8a6', '#f97316', '#94a3b8', '#ffffff'];
+let SC = null;
+try { SC = JSON.parse(store.get('score', 'null')); } catch (e) { SC = null; }
+let sSetup = !SC || !SC.started, sEditRow = -1, sPickColor = -1;
+function scSave() { store.set('score', JSON.stringify(SC)); }
+function scNew(gameId, keepPlayers) {
+  const g = SCORE_GAMES.find(x => x.id === gameId) || SCORE_GAMES[0];
+  const old = keepPlayers && SC ? SC.players : [];
+  const players = Array.from({ length: g.n }, (_, i) => old[i] || { name: g.teams ? `Team ${'ABCD'[i]}` : `Player ${i + 1}`, color: PALETTE[i % PALETTE.length] });
+  SC = { game: { ...g }, players, rounds: [], started: false };
+  scSave();
+}
+if (!SC) scNew('kabu');
+const sTotals = () => SC.players.map((_, i) => SC.rounds.reduce((a, r) => a + (Number(r[i]) || 0), 0));
+function sStatus() {
+  const t = sTotals(), g = SC.game;
+  const best = g.low ? Math.min(...t) : Math.max(...t);
+  const over = g.target > 0 && SC.rounds.length && t.some(v => v >= g.target);
+  let winner = -1;
+  if (over) {
+    const cand = g.low ? t.indexOf(Math.min(...t)) : t.indexOf(Math.max(...t));
+    winner = cand;
+  }
+  return { t, best, over, winner };
+}
+function renderScores() {
+  const b = $('sBody'), g = SC.game;
+  $('sTitle').textContent = '🃏 ' + (sSetup ? 'New score sheet' : g.name);
+  if (sSetup) {
+    b.innerHTML = `<div class="ghead">Game</div><div class="sgames">${SCORE_GAMES.map(x =>
+      `<button data-g="${x.id}" class="${x.id === g.id ? 'on' : ''}"><b>${esc(x.name)}</b><span>${esc(x.note)}</span></button>`).join('')}</div>
+      <div class="srow"><label>Name of the game</label><input type="text" id="sGName" value="${esc(g.name)}"></div>
+      <div class="srow"><label>Winner</label>
+        <button class="sbtn ${g.low ? 'go' : ''}" id="sLow">Lowest total wins</button><button class="sbtn ${g.low ? '' : 'go'}" id="sHigh">Highest total wins</button></div>
+      <div class="srow"><label>Game ends at</label><input type="number" id="sTarget" value="${g.target || ''}" placeholder="no limit"> <span class="help">points (empty = play as long as you like)</span></div>
+      <div class="srow"><label>Players / teams</label><button class="sbtn" id="sMinus">−</button><b style="font-size:20px;min-width:30px;text-align:center">${SC.players.length}</b><button class="sbtn" id="sPlus">＋</button></div>
+      ${SC.players.map((p, i) => `<div class="srow"><button class="sdot" data-col="${i}" style="background:${p.color}"></button>
+        <input type="text" data-name="${i}" value="${esc(p.name)}">${sPickColor === i ? `<div class="spal">${PALETTE.map(c =>
+          `<button data-pc="${c}" class="${c === p.color ? 'on' : ''}" style="background:${c}"></button>`).join('')}</div>` : ''}</div>`).join('')}
+      <div class="srow" style="margin-top:14px"><button class="sbtn go big" id="sStart">▶ Start</button>
+      ${SC.rounds.length ? '<button class="sbtn big" id="sBack">Back to the scores</button>' : ''}</div>`;
+    return;
+  }
+  const st = sStatus();
+  const head = `<tr><th>#</th>${SC.players.map(p => `<th><i style="background:${p.color}"></i>${esc(p.name)}</th>`).join('')}</tr>`;
+  const rows = SC.rounds.map((r, ri) => `<tr class="rd" data-r="${ri}"><td class="rn">${ri + 1}</td>${SC.players.map((_, i) =>
+    `<td>${r[i] === '' || r[i] == null ? '·' : r[i]}</td>`).join('')}</tr>`).join('');
+  const foot = `<tr><td class="rn">Total</td>${st.t.map((v, i) => `<td class="${v === st.best && SC.rounds.length ? 'lead' : ''}">${v === st.best && SC.rounds.length ? '👑 ' : ''}${v}</td>`).join('')}</tr>`;
+  const entry = sEditRow >= -1 && sEditRow !== -2 ? '' : '';
+  b.innerHTML = (st.over ? `<div class="swin">🏆 <b>${esc(SC.players[st.winner].name)}</b> wins ${esc(g.name)}! (${st.t[st.winner]} points)</div>` : '') +
+    `<div class="srow"><button class="sbtn go big" id="sAdd">＋ Round ${SC.rounds.length + 1}</button>
+      <button class="sbtn" id="sUndo" ${SC.rounds.length ? '' : 'disabled'}>↶ Undo</button>
+      <button class="sbtn" id="sSet">⚙ Game &amp; players</button>
+      <button class="sbtn" id="sReset">⟲ New game, same players</button>
+      <span class="help">${g.low ? 'Lowest' : 'Highest'} wins${g.target ? ' · ends at ' + g.target : ''} · tap a round to fix it</span></div>
+    <div id="sEntry"></div>
+    <table class="stable"><thead>${head}</thead><tbody>${rows || ''}</tbody><tfoot>${foot}</tfoot></table>` +
+    (SC.rounds.length ? '' : '<div class="mnote">Tap <b>＋ Round 1</b> after the first round to write the scores.</div>');
+}
+let sVals = [], sSel = 0;
+// "6 + 6 + 9 - 2" -> 19 (numbers with + and −; anything else is ignored)
+function sCalc(ex) {
+  const s = String(ex || '').replace(/[−–]/g, '-').replace(/[^0-9+\-]/g, '');
+  if (!/\d/.test(s)) return null;
+  let total = 0;
+  for (const m of s.matchAll(/([+-]*)(\d+)/g)) total += ((m[1].split('-').length - 1) % 2 ? -1 : 1) * Number(m[2]);
+  return total;
+}
+function sEntry(ri) {                                // write (or fix) one round
+  sEditRow = ri;
+  sVals = (ri >= 0 ? SC.rounds[ri] : SC.players.map(() => '')).map(v => v === '' || v == null ? '' : String(v));
+  sSel = 0;
+  sDrawEntry();
+}
+function sDrawEntry() {
+  const ri = sEditRow;
+  $('sEntry').innerHTML = `<div class="ghead">${ri >= 0 ? 'Fix round ' + (ri + 1) : 'Round ' + (SC.rounds.length + 1)} – tap a player, then type the points (you can add them up: 6+6+9+10)</div>
+    <div class="sentry">${SC.players.map((p, i) => {
+      const r = sCalc(sVals[i]);
+      return `<div data-pl="${i}" class="${i === sSel ? 'sel' : ''}"><span class="sdot" style="width:16px;height:16px;border-width:0;background:${p.color}"></span><b>${esc(p.name)}</b>
+        <span class="ex">${esc(sVals[i] || '')}</span><span class="res">${r == null ? '' : (/[+\-]/.test(String(sVals[i]).replace(/^-/, '')) ? '= ' : '') + r}</span></div>`;
+    }).join('')}</div>
+    <div class="skeys">${['7', '8', '9', '+', '⌫', '4', '5', '6', '−', 'C', '1', '2', '3', '0', 'next'].map(k =>
+      `<button data-key="${k}" class="${k === '+' || k === '−' ? 'op' : k === 'next' ? 'nx' : ''}">${k === 'next' ? 'Next ›' : k}</button>`).join('')}</div>
+    <div class="srow"><button class="sbtn go big" id="sSave">✓ Save</button><button class="sbtn big" id="sCancel">Cancel</button>
+    ${ri >= 0 ? '<button class="sbtn big" id="sDel" style="background:#4a1a1d">Delete round</button>' : ''}</div>`;
+}
+$('sBody').addEventListener('click', e => {
+  const pl = e.target.closest('[data-pl]');
+  if (pl) { sSel = Number(pl.dataset.pl); sDrawEntry(); return; }
+  const k = e.target.closest('[data-key]');
+  if (!k) return;
+  const key = k.dataset.key, v = sVals[sSel] || '';
+  if (key === '⌫') sVals[sSel] = v.slice(0, -1);
+  else if (key === 'C') sVals[sSel] = '';
+  else if (key === 'next') sSel = (sSel + 1) % SC.players.length;
+  else if (key === '+' || key === '−') sVals[sSel] = (/[+\-]$/.test(v) ? v.slice(0, -1) : v) + (key === '+' ? '+' : '-');
+  else sVals[sSel] = v + key;
+  sDrawEntry();
+});
+$('sBody').addEventListener('click', async e => {
+  const t = e.target.closest('button, tr.rd');
+  if (!t || t.dataset.key || t.closest('[data-pl]')) return;
+  const id = t.id;
+  if (t.dataset.g) { scNew(t.dataset.g, true); sPickColor = -1; return renderScores(); }
+  if (id === 'sLow' || id === 'sHigh') { SC.game.low = id === 'sLow'; scSave(); return renderScores(); }
+  if (id === 'sMinus' && SC.players.length > 1) { SC.players.pop(); SC.rounds = SC.rounds.map(r => r.slice(0, SC.players.length)); scSave(); return renderScores(); }
+  if (id === 'sPlus' && SC.players.length < 10) { const i = SC.players.length; SC.players.push({ name: SC.game.teams ? `Team ${'ABCDEFGHIJ'[i]}` : `Player ${i + 1}`, color: PALETTE[i % PALETTE.length] }); scSave(); return renderScores(); }
+  if (t.dataset.col != null) { sPickColor = sPickColor === Number(t.dataset.col) ? -1 : Number(t.dataset.col); return renderScores(); }
+  if (t.dataset.pc) { SC.players[sPickColor].color = t.dataset.pc; sPickColor = -1; scSave(); return renderScores(); }
+  if (id === 'sStart') {
+    SC.game.name = $('sGName').value.trim() || SC.game.name;
+    SC.game.target = Number($('sTarget').value) || 0;
+    SC.started = true; sSetup = false; scSave(); return renderScores();
+  }
+  if (id === 'sBack') { sSetup = false; return renderScores(); }
+  if (id === 'sSet') { sSetup = true; return renderScores(); }
+  if (id === 'sReset' && await ask('Start a new game?', 'Same game and players; all scores are cleared.', 'New game', '#1a6fd1')) { SC.rounds = []; scSave(); return renderScores(); }
+  if (id === 'sUndo' && SC.rounds.length && await ask('Remove the last round?', '', 'Remove', '#b3261e')) { SC.rounds.pop(); scSave(); return renderScores(); }
+  if (id === 'sAdd') return sEntry(-1);
+  if (t.matches('tr.rd')) return sEntry(Number(t.dataset.r));
+  if (id === 'sCancel') { $('sEntry').innerHTML = ''; return; }
+  if (id === 'sDel') { SC.rounds.splice(sEditRow, 1); scSave(); return renderScores(); }
+  if (id === 'sSave') {
+    const vals = SC.players.map((_, i) => { const r = sCalc(sVals[i]); return r == null ? '' : r; });
+    if (sEditRow >= 0) SC.rounds[sEditRow] = vals; else SC.rounds.push(vals);
+    scSave(); renderScores();
+    const st = sStatus();
+    if (st.over) toast(`🏆 ${SC.players[st.winner].name} wins!`);
+  }
+});
+$('sBody').addEventListener('input', e => {
+  if (e.target.dataset.name != null) { SC.players[e.target.dataset.name].name = e.target.value; scSave(); }
+});
+$('scores').addEventListener('pointerdown', e => {                // tap outside a text box: close the keyboard
+  const a = document.activeElement;
+  if (a && a.tagName === 'INPUT' && !e.target.closest('input')) a.blur();
+});
+function openScores(on) {
+  if (on) { if (ytOpen || tvOpen) tabShow(null); if (typeof gOpen !== 'undefined' && gOpen) openGames(false); renderScores(); }
+  $('scores').classList.toggle('show', on);
+  $('bScores').classList.toggle('on', on);
+}
+tap('bScores', () => { if ($('scores').classList.contains('show')) return openScores(false); closeAll('scores'); openScores(true); });
+tap('sClose', () => openScores(false));
+
+// ---------------------------------------------------------------- Games tab
+let gOpen = false, gAll = store.get('gAll', '0') === '1', gGames = [];
+function openGames(on) {
+  gOpen = on;
+  if (on && ytOpen) tabShow(null);                 // the YouTube view would sit on top of the panel
+  $('games').classList.toggle('show', on);
+  $('bGames').classList.toggle('on', on);
+  if (on) jsend(15, { a: 'games' });
+  jsend(15, { a: 'game_sub', on });
+}
+for (const b of document.querySelectorAll('.gtabs button')) b.addEventListener('click', () => {
+  document.querySelectorAll('.gtabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.gpage').forEach(p => p.classList.toggle('show', p.id === 'gp-' + b.dataset.gp));
+});
+const pct = v => v == null ? '–' : v + '%';
+const bar = v => `<i><u style="width:${Math.max(0, Math.min(100, v || 0))}%"></u></i>`;
+function hours(min) { const h = min / 60; return h >= 100 ? Math.round(h) + ' h' : h >= 1 ? h.toFixed(1) + ' h' : min ? min + ' min' : ''; }
+function ago(t) {
+  if (!t) return 'Never played';
+  const d = (Date.now() / 1000 - t) / 86400;
+  return d < 1 ? 'Played today' : d < 2 ? 'Played yesterday' : d < 30 ? `Played ${Math.floor(d)} days ago`
+    : d < 365 ? `Played ${Math.floor(d / 30)} months ago` : `Played ${Math.floor(d / 365)} y ago`;
+}
+function gb(bytes) { return bytes ? (bytes / 2 ** 30).toFixed(bytes > 10 * 2 ** 30 ? 0 : 1) + ' GB' : ''; }
+function renderGames() {
+  const q = $('gFind').value.trim().toLowerCase();
+  const inst = gGames.filter(g => g.installed).length;
+  $('gWhich').textContent = gAll ? `☰ All games (${gGames.length})` : `☰ Installed (${inst})`;
+  const list = gGames.map((g, i) => [g, i]).filter(([g]) => (gAll || g.installed) && (!q || g.name.toLowerCase().includes(q)));
+  $('gGrid').innerHTML = list.length ? list.map(([x, i]) =>
+    `<div class="gt ${x.installed ? '' : 'off'}" data-i="${i}"><div class="big">${esc(x.name)}</div>` +
+    (x.k ? `<img data-k="${esc(x.k)}" src="/img?k=${esc(x.k)}" onload="this.style.visibility='visible'">` : '') +
+    `<span class="src">${x.installed ? 'Steam' : '⬇ Not installed'}</span>` +
+    (x.minutes ? `<span class="hrs">${hours(x.minutes)}</span>` : '') +
+    `<div class="nm">${esc(x.name)}<span class="meta2">${ago(x.last)}${x.installed && x.size ? ' · ' + gb(x.size) : ''}</span></div></div>`).join('')
+    : `<div class="mnote">${q ? 'No game matches.' : 'No games found.'}</div>`;
+  clearTimeout(renderGames.t);
+  renderGames.t = setTimeout(() => {               // covers that didn't arrive: ask the PC for them again
+    for (const im of document.querySelectorAll('#gGrid img[data-k]'))
+      if (!(im.complete && im.naturalWidth) && !gAsked[im.dataset.k]) { gAsked[im.dataset.k] = 1; jsend(15, { a: 'cover', k: im.dataset.k }); }
+  }, 7000);
+}
+const gAsked = {};
+$('gWhich').addEventListener('click', () => { gAll = !gAll; store.set('gAll', gAll ? '1' : '0'); renderGames(); });
+$('gFind').addEventListener('input', renderGames);
+$('games').addEventListener('pointerdown', e => {           // tap outside the search box: close the keyboard
+  const a = document.activeElement;
+  if (a === $('gFind') && e.target !== a) a.blur();
+});
+
+// a drawing of each kind of controller (DualSense, DualShock 4, Xbox, Switch Pro, other)
+function padSvg(kind) {
+  const C = {
+    ps5: { body: '#f2f3f5', mid: '#16171b', edge: '#c9ccd2', btn: '#2a2c33', stick: '#1b1c21', ps: true },
+    ps4: { body: '#24262c', mid: '#1a1b20', edge: '#3a3d45', btn: '#34363e', stick: '#121317', ps: true, bar: '#3fa3ff' },
+    xbox: { body: '#2b2d33', mid: '#2b2d33', edge: '#43464f', btn: '#3a3d45', stick: '#16171b' },
+    switch: { body: '#2f3036', mid: '#2f3036', edge: '#464851', btn: '#3c3e46', stick: '#18191d' },
+    generic: { body: '#3a3d46', mid: '#3a3d46', edge: '#555965', btn: '#4a4d57', stick: '#1d1e23' },
+  }[kind] || null;
+  const c = C || { body: '#3a3d46', mid: '#3a3d46', edge: '#555965', btn: '#4a4d57', stick: '#1d1e23' };
+  const body = 'M40 22 Q100 10 160 22 Q190 30 196 72 Q200 114 178 122 Q160 128 146 102 Q138 90 120 90 L80 90 Q62 90 54 102 Q40 128 22 122 Q0 114 4 72 Q10 30 40 22 Z';
+  const stick = (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="${c.stick}" stroke="${c.edge}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="7" fill="${c.edge}" opacity=".5"/>`;
+  const dpad = (x, y) => `<path d="M${x - 4} ${y - 13}h8v9h9v8h-9v9h-8v-9h-9v-8h9z" fill="${c.btn}"/>`;
+  let face, sticks, extra = '';
+  if (c.ps) {
+    face = `<g font-size="9" text-anchor="middle" font-family="Arial" fill="none" stroke-width="1.6">
+      <circle cx="160" cy="40" r="7" fill="${c.btn}"/><path d="M156.5 42.5h7l-3.5-6z" stroke="#4ec9b0"/>
+      <circle cx="173" cy="53" r="7" fill="${c.btn}"/><circle cx="173" cy="53" r="3.3" stroke="#ff6b81"/>
+      <circle cx="160" cy="66" r="7" fill="${c.btn}"/><path d="M157 63l6 6M163 63l-6 6" stroke="#7aa7ff"/>
+      <circle cx="147" cy="53" r="7" fill="${c.btn}"/><rect x="144" y="50" width="6" height="6" stroke="#f78fb3"/></g>`;
+    sticks = stick(76, 82) + stick(124, 82) + dpad(40, 53);
+    extra = `<path d="M70 26 Q100 18 130 26 L128 58 Q100 62 72 58 Z" fill="${c.mid}" stroke="${c.edge}" stroke-width="1"/>` +
+      (c.bar ? `<path d="M74 27 Q100 20 126 27" stroke="${c.bar}" stroke-width="3" fill="none"/>` : '') +
+      `<circle cx="100" cy="72" r="4" fill="${c.edge}"/>`;
+  } else {
+    face = `<g><circle cx="160" cy="40" r="7" fill="#f0b429"/><circle cx="173" cy="53" r="7" fill="#e5484d"/>
+      <circle cx="160" cy="66" r="7" fill="#46a758"/><circle cx="147" cy="53" r="7" fill="#3e8ed0"/></g>`;
+    sticks = stick(48, 52) + stick(126, 84) + dpad(76, 84);
+    extra = kind === 'xbox' ? `<circle cx="100" cy="38" r="9" fill="#e9ecef"/><path d="M95 33 Q100 38 105 43 M105 33 Q100 38 95 43" stroke="#2b2d33" stroke-width="2"/>`
+      : `<circle cx="112" cy="48" r="4" fill="${c.edge}"/><rect x="85" y="45" width="7" height="3" fill="${c.edge}"/>`;
+  }
+  const wings = c.ps && kind === 'ps5' ? `<path d="${body}" fill="${c.body}"/><path d="M62 24 Q100 14 138 24 L138 92 L62 92 Z" fill="${c.mid}" opacity=".95"/>` : `<path d="${body}" fill="${c.body}"/>`;
+  return `<svg viewBox="0 0 200 130">${wings}<path d="${body}" fill="none" stroke="${c.edge}" stroke-width="2"/>${extra}${sticks}${face}</svg>`;
+}
+
+function onGames(m) {
+  if (m.t === 'games') {
+    gGames = (m.games || []).filter(g => g.src === 'steam');
+    renderGames();
+  } else if (m.t === 'status') {
+    const gp = m.gpu, cls = (v, a, b) => v >= b ? 'hot' : v >= a ? 'warm' : '';
+    const ci = m.cpuInfo || {}, gm = m.gpuMore || {}, wf = m.wifi, dp = m.display, top = m.top || { cpu: [], mem: [] };
+    const up = m.uptime ? `${Math.floor(m.uptime / 86400) ? Math.floor(m.uptime / 86400) + ' d ' : ''}${Math.floor(m.uptime / 3600) % 24} h ${Math.floor(m.uptime / 60) % 60} min` : '–';
+    const tile = (c, label, big, barv, small) => `<div class="gs ${c}"><span>${label}</span><b>${big}</b>${barv == null ? '' : bar(barv)}${small ? `<small>${small}</small>` : ''}</div>`;
+    $('gStat').innerHTML =
+      `<div class="pcsec">Performance</div><div class="gstat">` +
+      tile(cls(m.cpu, 70, 90), 'CPU', pct(m.cpu), m.cpu, esc(`${ci.name || ''} · ${ci.cores || '?'} threads · ${ci.ghz || '?'} GHz`)) +
+      tile(cls(m.ram, 75, 90), 'Memory', pct(m.ram), m.ram, `${m.ramUsedGB ?? '?'} of ${m.ramGB} GB used`) +
+      (gp ? tile(cls(gp.load, 80, 95), 'GPU', gp.load + '%', gp.load, esc(`${gp.name} · ${gm.clock ? Math.round(gm.clock) + ' MHz' : ''}`)) +
+            tile(cls(gp.temp, 75, 85), 'GPU temperature', gp.temp + '°C', gp.temp, gm.watts != null ? `${gm.watts.toFixed(1)} W${gm.fan != null ? ' · fan ' + gm.fan + '%' : ''}` : '') +
+            tile(cls(gp.mem, 80, 95), 'Video memory', gp.mem + '%', gp.mem, gm.vramTotal ? `${(gm.vramUsed / 1024).toFixed(1)} of ${(gm.vramTotal / 1024).toFixed(0)} GB · driver ${esc(gm.driver || '')}` : '') : '') +
+      (m.battery != null ? tile(m.battery < 20 && !m.charging ? 'hot' : '', 'Laptop battery', `${m.battery}% ${m.charging ? '⚡' : ''}`, m.battery,
+        m.charging ? 'Plugged in' : m.batMinutes ? `About ${Math.floor(m.batMinutes / 60)} h ${m.batMinutes % 60} min left` : 'On battery') : '') +
+      `</div><div class="pcsec">Drives</div><div class="gstat">` +
+      (m.drives || []).map(d => tile(cls(d.used, 85, 95), `Drive ${d.d}:`, d.used + '%', d.used, `${d.free} GB free of ${d.total} GB`)).join('') +
+      `</div><div class="pcsec">System</div><div class="gstat">` +
+      (dp ? tile('', 'Display', `${dp.w}×${dp.h}`, null, `${dp.hz} Hz`) : '') +
+      (wf ? tile(wf.signal != null && wf.signal < 40 ? 'warm' : '', 'Wi-Fi', wf.signal != null ? wf.signal + '%' : '–', wf.signal, esc(`${wf.ssid}${wf.mbps ? ' · ' + wf.mbps + ' Mbps' : ''}`)) : tile('', 'Wi-Fi', 'Off', null, 'not connected')) +
+      tile('', 'Up for', up, null, 'since the last restart') +
+      `</div><div class="pcsec">Busiest apps right now</div><div class="tops">` +
+      `<div><b>CPU</b>${top.cpu.length ? top.cpu.map(a => `<p><span>${esc(a.name)}</span><i>${a.pct}%</i></p>`).join('') : '<p><i>All quiet</i></p>'}</div>` +
+      `<div><b>Memory</b>${top.mem.map(a => `<p><span>${esc(a.name)}</span><i>${a.gb} GB</i></p>`).join('')}</div></div>`;
+    $('gBP').classList.toggle('on', !!m.bp);
+    $('gBP').textContent = m.bp ? '✕ Exit Big Picture' : '🎮 Big Picture';
+    const pads = (m.pads || []).map(p => {
+      const lv = p.level, c = lv == null ? '' : lv <= 25 ? 'low' : lv <= 50 ? 'mid' : '';
+      const bat = p.wired ? 'Wired – no battery' : lv == null ? 'Battery level not reported' : `${p.charging ? 'Charging' : 'Battery'}`;
+      const photo = p.kind === 'ps5' ? 'ps5' : p.kind === 'ps4' ? 'ps4' : 'xbox';
+      return `<div class="cpad"><img src="/ctl/${photo}.jpg" alt=""><b>${esc(p.name)}</b><span>${esc(p.conn || '')}</span>` +
+        (lv != null ? `<div class="pc">${lv}% ${p.charging ? '⚡' : ''}</div><div class="bar"><u class="${c}" style="width:${lv}%"></u></div>` : '') +
+        `<span>${bat}</span>` + (p.slot != null ? `<button data-rumble="${p.slot}">Vibrate (find it)</button>` : '') + `</div>`;
+    });
+    $('gPads').innerHTML = pads.join('') ||
+      '<div class="mnote">No controller connected to the PC. Plug one in or connect it over Bluetooth – PlayStation, Xbox, Switch Pro and other gamepads show up here with their battery.</div>';
+  }
+}
+$('gGrid').addEventListener('click', async e => {
+  const t = e.target.closest('.gt'); if (!t) return;
+  const g = gGames[t.dataset.i];
+  if (g.installed) {
+    if (await ask(`Play ${g.name}?`, 'It starts on the PC.', '▶ Play', '#1f9d55')) jsend(15, { a: 'launch', src: 'steam', id: g.id, name: g.name });
+  } else if (await ask(`Install ${g.name}?`, 'Steam on the PC opens its install window for this game.', '⬇ Install', '#1a6fd1')) {
+    jsend(15, { a: 'launch', src: 'steam', id: g.id, name: g.name, install: true });
+  }
+});
+$('gPads').addEventListener('click', e => {
+  const b = e.target.closest('[data-rumble]');
+  if (b) { jsend(15, { a: 'rumble', slot: Number(b.dataset.rumble) }); toast('That controller vibrates now'); }
+});
+for (const b of document.querySelectorAll('#games [data-launch]')) b.addEventListener('click', () => {
+  jsend(15, { a: 'open', what: b.dataset.launch }); toast('Opening on the PC…');
+});
+$('gBP').addEventListener('click', () => jsend(15, { a: 'bigpicture' }));
+for (const b of document.querySelectorAll('#games [data-cap]')) b.addEventListener('click', () => jsend(15, { a: 'capture', what: b.dataset.cap }));
+tap('bGames', () => { if (gOpen) return openGames(false); closeAll('games'); openGames(true); });
+tap('gClose', () => openGames(false));
+$('games').addEventListener('click', e => { if (e.target === $('games')) openGames(false); });
 tap('bYtBack', () => { try { N.ytNav('back'); } catch (e) {} });
 tap('bYtHome', () => { try { N.ytNav('home'); } catch (e) {} });
-tap('bSet', () => $('setSheet').classList.add('show'));
+tap('ytSignin', () => {
+  $('setSheet').classList.remove('show');
+  if (!ytOpen) tabShow('yt');
+  setTimeout(() => { try { N.ytNav('signin'); } catch (e) {} }, 300);
+});
+tap('bSet', () => { const on = $('setSheet').classList.contains('show'); closeAll('set'); $('setSheet').classList.toggle('show', !on); });
 tap('setClose', () => $('setSheet').classList.remove('show'));
 $('setSheet').addEventListener('click', e => { if (e.target === $('setSheet')) $('setSheet').classList.remove('show'); });
-tap('bPaint', () => setMode(mode === 'paint' ? 'pen' : 'paint'));
+tap('bPaint', () => { if (mode === 'paint') return setMode('pen'); closeAll('paint'); setMode('paint'); });
 
 // app in the background / screen off: pause the preview (saves battery and PC CPU), resume when back
 document.addEventListener('visibilitychange', () => {
   if (!ready()) return;
   if (document.hidden) cmd(6);
-  else if (!ytOpen) { cmd(5); sendSize(); }
+  else if (!ytOpen && !tvOpen) { cmd(5); sendSize(); }
 });
 addEventListener('resize', layout);
 layout();

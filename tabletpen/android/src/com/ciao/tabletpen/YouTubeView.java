@@ -146,6 +146,19 @@ class YouTubeView {
     /** Sidebar buttons: "back" (also leaves fullscreen / Shorts) and "home". */
     void nav(String cmd) {
         if (web == null) return;
+        if ("signin".equals(cmd)) {
+            // start over cleanly: drop every stored login (a mixed-up one makes Google refuse with
+            // "CookieMismatch"), then open Google's sign-in for YouTube
+            if (custom != null) back();
+            CookieManager cm = CookieManager.getInstance();
+            cm.removeAllCookies(ok -> {
+                cm.flush();
+                web.clearCache(false);
+                web.loadUrl("https://accounts.google.com/ServiceLogin?service=youtube&continue="
+                        + "https%3A%2F%2Fm.youtube.com%2F");
+            });
+            return;
+        }
         if ("home".equals(cmd)) {
             if (custom != null) back();
             web.loadUrl("https://m.youtube.com/");

@@ -3,7 +3,7 @@ PC status (CPU, RAM, GPU, laptop battery) and Game Bar capture.
 
 Tablet -> PC  0x0F + JSON  {"a": "games"} (list) | {"a": "game_sub", "on": bool} (status updates)
                            {"a": "launch", "src": "steam"|"epic", "id": ...} | {"a": "open", "what": ...}
-                           {"a": "rumble", "slot": 0..3} | {"a": "capture", "what": "clip"|"shot"}
+                           {"a": "rumble", "slot": 0..3} | {"a": "backup_put" | "backup_get", ...} (see backup.py)
 PC -> tablet  0x34 + JSON  {"t": "games", ...} | {"t": "status", ...}
 """
 import base64

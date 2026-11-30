@@ -454,10 +454,17 @@ class Core:
             elif a == "rumble":
                 import games
                 await asyncio.to_thread(games.rumble, int(req.get("slot", 0)))
-            elif a == "capture":
-                import games
-                await asyncio.to_thread(games.capture, req.get("what"))
-                await link.send(b"\x10" + json.dumps({"toast": "Saved by Xbox Game Bar (Videos › Captures)"}).encode())
+            # ---- backup of the tablet's data (scores, history, players, settings) - Google Drive / OneDrive
+            elif a == "backup_put":
+                import backup
+                if isinstance(req.get("data"), dict):
+                    where = await asyncio.to_thread(backup.save, req.get("at", 0), req["data"])
+                    log(f"[backup] saved to {', '.join(where)}")
+            elif a == "backup_get":
+                import backup
+                at, data = await asyncio.to_thread(backup.load)
+                if data and at > int(req.get("at", 0) or 0):
+                    await link.send_big(bytes([0x34]) + json.dumps({"t": "backup", "at": at, "data": data}).encode())
         except Exception as e:
             log(f"[tab] {a}: {e}")
 

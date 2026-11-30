@@ -40,6 +40,41 @@
   .sbtn { border: 0; border-radius: 12px; background: var(--btn); color: var(--fg); height: 44px; padding: 0 16px; font-size: 15px; }
   .sbtn.go { background: var(--acc); color: #fff; font-weight: 600; }
   .sbtn.big { height: 52px; font-size: 17px; padding: 0 22px; }
+  #scores header h2 { margin-right: auto; }
+  #sTabs { margin: 0 14px 0 0; }
+  .sroster { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+  .sroster button { border: 2px solid #2f2f37; border-radius: 22px; background: #1f1f25; color: var(--fg); height: 44px; padding: 0 16px; font-size: 16px; }
+  .sroster button.on { border-color: var(--acc); background: #1b2a3d; font-weight: 700; }
+  .sroster button.on::before { content: '✓ '; color: var(--acc); }
+  .sroster button.add { border-style: dashed; color: var(--acc); }
+  .sroster button.del { border-color: #b3261e88; }
+  .sroster button.del::after { content: '  ✕'; color: #ff6b6b; }
+  .hfil { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .hfil button { border: 0; border-radius: 18px; background: var(--btn); color: var(--fg); height: 36px; padding: 0 14px; font-size: 14px; }
+  .hfil button.on { background: var(--acc); color: #fff; }
+  .hcard { background: #1a1a20; border: 1px solid #2a2a31; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+  .htop { display: flex; align-items: center; gap: 10px; }
+  .htop b { font-size: 18px; }
+  .htop span { color: var(--dim); font-size: 13px; flex: 1; }
+  .htop button { border: 0; background: none; color: var(--dim); font-size: 18px; width: 40px; height: 36px; }
+  .hpl { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .hpl span { background: #24242b; border-radius: 10px; padding: 6px 10px; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+  .hpl span i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .hpl span.w { background: #2b2410; color: #f0b429; font-weight: 700; }
+  .hpl span em { font-style: normal; font-weight: 800; }
+  .hcard .stable { font-size: 15px; margin-top: 10px; }
+  .hcard .stable tfoot td { font-size: 17px; position: static; }
+  .hcard .stable th { position: static; }
+  .tag { font-size: 11px; border-radius: 6px; padding: 2px 6px; background: #24242b; color: var(--dim); }
+  .tag.live { background: #1b3d24; color: #6fdc8c; }
+  .rules { white-space: pre-wrap; font-size: 18px; line-height: 1.6; background: #1a1a20; border: 1px solid #2a2a31; border-radius: 14px; padding: 16px 20px; }
+  .rules b { color: #f0b429; }
+  #sRuleTxt { width: 100%; min-height: 50vh; border-radius: 12px; border: 1px solid #333; background: #101014; color: var(--fg); padding: 14px;
+    font-size: 17px; line-height: 1.5; -webkit-user-select: text; user-select: text; outline: none; }
+  .ststbl td:first-child, .ststbl th:first-child { text-align: left; }
+  .ststbl td .m { display: inline-block; width: 70px; height: 6px; border-radius: 3px; background: #2a2a31; vertical-align: middle; margin-left: 8px; overflow: hidden; }
+  .ststbl td .m u { display: block; height: 100%; background: #f0b429; }
+  .ststbl tr.top td { color: #f0b429; }
   .sdot { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff3; flex: none; }
   .spal { display: flex; gap: 6px; flex-wrap: wrap; }
   .spal button { width: 30px; height: 30px; border-radius: 50%; border: 2px solid transparent; }
@@ -188,7 +223,6 @@
   .gl-steam { background: linear-gradient(135deg, #1b2838, #2a475e); }
   .gl-bp { background: linear-gradient(135deg, #0e1c2b, #1a9fff55); }
   .gl-bp.on { background: linear-gradient(135deg, #1a9fff, #0b5fa8); box-shadow: 0 0 0 2px #8fd0ff inset; }
-  .gl-cap { background: #1f1f25; font-weight: 500 !important; }
   .gstat { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
   .gs { background: #1f1f25; border-radius: 12px; padding: 10px 12px; }
   .gs b { display: block; font-size: 20px; }
@@ -462,10 +496,6 @@
     </div>
     <div class="gpage" id="gp-pc">
       <div id="gStat"></div>
-      <div class="glaunch">
-        <button class="gl-cap" data-cap="clip">⏺ Save last 30 s</button>
-        <button class="gl-cap" data-cap="shot">📷 Game screenshot</button>
-      </div>
     </div>
   </div>
 </div></div>
@@ -483,7 +513,7 @@
 </div></div>
 
 <div id="scores" class="sheet"><div class="card">
-  <header><h2 id="sTitle">🃏 Scores</h2><button class="x" id="sClose" aria-label="Close">✕</button></header>
+  <header><h2 id="sTitle">🃏 Scores</h2><div class="gtabs" id="sTabs"><button data-sv="sheet" class="on">🃏 Score sheet</button><button data-sv="history">🕘 History</button><button data-sv="stats">📊 Stats</button><button data-sv="rules">📖 Rules</button></div><button class="x" id="sClose" aria-label="Close">✕</button></header>
   <div class="scroll" id="sBody"></div>
 </div></div>
 <div id="toast"></div>
@@ -493,9 +523,17 @@ const $ = id => document.getElementById(id);
 const pad = $('pad'), box = $('box'), bg = $('bg'), ink = $('ink'), hov = $('hover'), label = $('label');
 const bgx = bg.getContext('2d'), inkx = ink.getContext('2d');
 const N = window.Native || { send() {}, select() {}, start() {}, ip() { return ''; } };
+// a brand-new install has no '_at' yet: it waits for the PC's backup before it counts as "changed"
+let bkFresh = (() => { try { return localStorage.getItem('tp._at') == null; } catch (e) { return false; } })();
 const store = {
   get(k, d) { try { return localStorage.getItem('tp.' + k) ?? d; } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('tp.' + k, v); } catch (e) {} },
+  set(k, v) {
+    try {
+      if (localStorage.getItem('tp.' + k) === String(v)) return;
+      localStorage.setItem('tp.' + k, v);
+      if (!bkFresh) { localStorage.setItem('tp._at', String(Date.now())); bkLater(); }
+    } catch (e) {}
+  },
 };
 let target = { w: 16, h: 9, name: '' }, rect = { x: 0, y: 0, w: 1, h: 1 };
 let preview = true, drawing = false, last = null, upTime = 0;
@@ -589,7 +627,7 @@ window.onNative = (type, data) => {
     if (id !== activeId) {          // switched connection: start fresh
       activeId = id;
       bgx.clearRect(0, 0, bg.width, bg.height);
-      if (active) { cmd(5); sendSize(); if (mode !== 'pen') sendMode(); }
+      if (active) { cmd(5); sendSize(); if (mode !== 'pen') sendMode(); setTimeout(bkSync, 1500); }
     }
     render();
   } else if (type === 'msg') {
@@ -1008,6 +1046,51 @@ $('media').addEventListener('click', e => { if (e.target === $('media')) openMed
 
 // ---------------------------------------------------------------- modes: pen (PC screen) · paint · app (media screen)
 
+// ---------------------------------------------------------------- backup on the PC (Google Drive / OneDrive)
+// Everything this page keeps (scores, history, players, settings) is copied to the PC a few seconds after a
+// change; a new or reinstalled tablet gets it all back the first time it connects.
+var bkTimer = 0, bkWait = 0;
+function bkData() {
+  const o = {};
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('tp.') && k[3] !== '_') o[k.slice(3)] = localStorage.getItem(k); } } catch (e) {}
+  return o;
+}
+function bkLater() { clearTimeout(bkTimer); bkTimer = setTimeout(bkPush, 4000); }
+function bkPush() {
+  // Bluetooth only carries small packets from the tablet: the backup goes over USB or Wi-Fi
+  if (!ready() || bkFresh || active.kind === 'ble') return;
+  const at = Number(store.get('_at', '0'));
+  if (!at || at <= Number(store.get('_pushed', '0'))) return;
+  jsend(15, { a: 'backup_put', at, data: bkData() });
+  try { localStorage.setItem('tp._pushed', String(at)); } catch (e) {}
+}
+function bkSync() {                              // on connect: is the PC's copy newer (or is this a new install)?
+  if (!ready()) return;
+  jsend(15, { a: 'backup_get', at: bkFresh ? 0 : Number(store.get('_at', '0')) });
+  clearTimeout(bkWait);
+  bkWait = setTimeout(() => {                    // no newer copy on the PC: this tablet's data is the one to keep
+    if (bkFresh) { bkFresh = false; try { localStorage.setItem('tp._at', String(Date.now())); } catch (e) {} }
+    bkPush();
+  }, 6000);
+}
+function bkRestore(m) {
+  if (!m.data || !(m.at > (bkFresh ? 0 : Number(store.get('_at', '0'))))) return;
+  clearTimeout(bkWait);
+  try {
+    for (const k of Object.keys(localStorage)) if (k.startsWith('tp.') && k[3] !== '_') localStorage.removeItem(k);
+    for (const [k, v] of Object.entries(m.data)) localStorage.setItem('tp.' + k, v);
+    localStorage.setItem('tp._at', String(m.at));
+    localStorage.setItem('tp._pushed', String(m.at));
+    sessionStorage.setItem('tp.restored', '1');
+  } catch (e) {}
+  location.reload();
+}
+try {
+  if (sessionStorage.getItem('tp.restored')) {
+    sessionStorage.removeItem('tp.restored');
+    setTimeout(() => toast('Restored your scores, history, players and settings from the PC backup'), 1000);
+  }
+} catch (e) {}
 const jsend = (t, o) => { if (ready()) sendBytes(new TextEncoder().encode(String.fromCharCode(t) + JSON.stringify(o))); };
 function sendMode() { jsend(13, { mode, app: appName }); }
 function setMode(m, app) {
@@ -1126,6 +1209,54 @@ const SCORE_GAMES = [
   { id: 'custom', name: 'Custom game', low: false, target: 0, n: 4, note: 'Your own rules' },
 ];
 const PALETTE = ['#e5484d', '#3e8ed0', '#46a758', '#f0b429', '#a855f7', '#ec4899', '#14b8a6', '#f97316', '#94a3b8', '#ffffff'];
+// the names you play with (tap to seat them); new names typed in a game are added here too
+const DEFAULT_ROSTER = ['Gueni', 'Shee', 'Pronto', 'Iheb', 'Elena'];
+let roster = null;
+try { roster = JSON.parse(store.get('roster', 'null')); } catch (e) {}
+if (!Array.isArray(roster) || !roster.length) roster = DEFAULT_ROSTER.slice();
+const placeholder = n => !String(n || '').trim() || /^(Player \d+|Team [A-J])$/.test(String(n).trim());
+const nkey = n => String(n || '').trim().toLowerCase();
+function rosterSave() { store.set('roster', JSON.stringify(roster)); }
+function rosterAdd(n) {
+  n = String(n || '').trim();
+  if (placeholder(n) || roster.some(r => nkey(r) === nkey(n))) return false;
+  roster.push(n); rosterSave(); return true;
+}
+// every game played: { id, at, end, game, gid, low, target, players: [{ name, color, total }], rounds, win: [i], finished }
+let HIST = [];
+try { HIST = JSON.parse(store.get('history', '[]')); } catch (e) {}
+if (!Array.isArray(HIST)) HIST = [];
+// the rules of each game (editable; KABU's are the ones from our sheet of paper)
+const DEFAULT_RULES = {
+  kabu: `Special cards – when you draw them you can use them:
+7, 8 → look at one of your own cards
+9, 10 → look at someone else's card
+J, Q (B, D) → swap a card with someone (without looking)
+K → swap and look
+
+Points:
+Number cards = their number
+J, Q, K (B, D, K) = 10
+Red K = −1
+A = 1
+
+Lowest total wins.`,
+};
+let RULES = {};
+try { RULES = JSON.parse(store.get('rules', '{}')) || {}; } catch (e) {}
+const rulesOf = id => RULES[id] != null ? RULES[id] : DEFAULT_RULES[id] || '';
+let sRuleGame = '', sRuleEdit = false;
+function renderRules(b) {
+  const id = sRuleGame || SC.game.id, g = SCORE_GAMES.find(x => x.id === id) || SC.game, txt = rulesOf(id);
+  b.innerHTML = `<div class="hfil">${SCORE_GAMES.map(x => `<button data-rg="${x.id}" class="${x.id === id ? 'on' : ''}">${esc(x.name)}${rulesOf(x.id) ? ' 📖' : ''}</button>`).join('')}</div>` +
+    (sRuleEdit
+      ? `<textarea id="sRuleTxt" placeholder="Write the rules of ${esc(g.name)}…">${esc(txt)}</textarea>
+         <div class="srow" style="margin-top:10px"><button class="sbtn go big" id="sRuleSave">✓ Save</button><button class="sbtn big" id="sRuleNo">Cancel</button>
+         ${DEFAULT_RULES[id] ? '<button class="sbtn big" id="sRuleReset">Back to the original</button>' : ''}</div>`
+      : (txt ? `<div class="rules">${esc(txt).replace(/^(.+:)$/gm, '<b>$1</b>')}</div>` : `<div class="mnote">No rules written for ${esc(g.name)} yet.</div>`) +
+        `<div class="srow" style="margin-top:12px"><button class="sbtn big" id="sRuleEd">✎ ${txt ? 'Edit the rules' : 'Write the rules'}</button></div>`);
+}
+let sView = 'sheet', sHistWho = '', sHistOpen = '', sStatGame = '', sRosterEdit = false, sRosterNew = false;
 let SC = null;
 try { SC = JSON.parse(store.get('score', 'null')); } catch (e) { SC = null; }
 let sSetup = !SC || !SC.started, sEditRow = -1, sPickColor = -1;
@@ -1133,11 +1264,29 @@ function scSave() { store.set('score', JSON.stringify(SC)); }
 function scNew(gameId, keepPlayers) {
   const g = SCORE_GAMES.find(x => x.id === gameId) || SCORE_GAMES[0];
   const old = keepPlayers && SC ? SC.players : [];
-  const players = Array.from({ length: g.n }, (_, i) => old[i] || { name: g.teams ? `Team ${'ABCD'[i]}` : `Player ${i + 1}`, color: PALETTE[i % PALETTE.length] });
+  const players = Array.from({ length: g.n }, (_, i) => old[i] || { name: g.teams ? `Team ${'ABCD'[i]}` : roster[i] || `Player ${i + 1}`, color: PALETTE[i % PALETTE.length] });
   SC = { game: { ...g }, players, rounds: [], started: false };
   scSave();
 }
 if (!SC) scNew('kabu');
+/** Puts the game being played into the history (or updates it there); `done` = finished. */
+function scArchive(done) {
+  if (!SC) return;
+  const i = HIST.findIndex(h => h.id === SC.id);
+  const has = SC.rounds.some(r => r.some(v => v !== '' && v != null));
+  if (!has) { if (i >= 0) { HIST.splice(i, 1); store.set('history', JSON.stringify(HIST)); } return; }
+  if (!SC.id) { SC.id = Date.now().toString(36); SC.startedAt = SC.startedAt || Date.now(); scSave(); }
+  const st = sStatus(), t = st.t;
+  const e = {
+    id: SC.id, at: SC.startedAt || Date.now(), end: Date.now(), game: SC.game.name, gid: SC.game.id, low: !!SC.game.low,
+    target: SC.game.target || 0, players: SC.players.map((p, k) => ({ name: String(p.name).trim(), color: p.color, total: t[k] })),
+    rounds: SC.rounds, win: t.map((v, k) => v === st.best ? k : -1).filter(k => k >= 0), finished: st.over || !!done || (i >= 0 && HIST[i].finished),
+  };
+  if (i >= 0) HIST[i] = e; else HIST.unshift(e);
+  if (HIST.length > 1000) HIST.length = 1000;
+  store.set('history', JSON.stringify(HIST));
+}
+function scFresh() { SC.rounds = []; SC.id = Date.now().toString(36); SC.startedAt = Date.now(); scSave(); }
 const sTotals = () => SC.players.map((_, i) => SC.rounds.reduce((a, r) => a + (Number(r[i]) || 0), 0));
 function sStatus() {
   const t = sTotals(), g = SC.game;
@@ -1152,8 +1301,13 @@ function sStatus() {
 }
 function renderScores() {
   const b = $('sBody'), g = SC.game;
+  for (const x of document.querySelectorAll('#sTabs button')) x.classList.toggle('on', x.dataset.sv === sView);
+  if (sView === 'history') { $('sTitle').textContent = '🕘 History'; return renderHistory(b); }
+  if (sView === 'stats') { $('sTitle').textContent = '📊 Stats'; return renderStats(b); }
+  if (sView === 'rules') { $('sTitle').textContent = '📖 Rules'; return renderRules(b); }
   $('sTitle').textContent = '🃏 ' + (sSetup ? 'New score sheet' : g.name);
   if (sSetup) {
+    const seated = new Set(SC.players.map(p => nkey(p.name)));
     b.innerHTML = `<div class="ghead">Game</div><div class="sgames">${SCORE_GAMES.map(x =>
       `<button data-g="${x.id}" class="${x.id === g.id ? 'on' : ''}"><b>${esc(x.name)}</b><span>${esc(x.note)}</span></button>`).join('')}</div>
       <div class="srow"><label>Name of the game</label><input type="text" id="sGName" value="${esc(g.name)}"></div>
@@ -1164,6 +1318,10 @@ function renderScores() {
       ${SC.players.map((p, i) => `<div class="srow"><button class="sdot" data-col="${i}" style="background:${p.color}"></button>
         <input type="text" data-name="${i}" value="${esc(p.name)}">${sPickColor === i ? `<div class="spal">${PALETTE.map(c =>
           `<button data-pc="${c}" class="${c === p.color ? 'on' : ''}" style="background:${c}"></button>`).join('')}</div>` : ''}</div>`).join('')}
+      <div class="ghead" style="margin-top:12px">Who's playing? <span class="help">${sRosterEdit ? 'tap a name to remove it from the list' : 'tap names to seat them or take them out'}</span></div>
+      <div class="sroster">${roster.map(n => `<button data-ro="${esc(n)}" class="${sRosterEdit ? 'del' : seated.has(nkey(n)) ? 'on' : ''}">${esc(n)}</button>`).join('')}
+        ${sRosterEdit ? '' : '<button class="add" id="sRoAdd">＋ New name</button>'}<button id="sRoEdit">${sRosterEdit ? '✓ Done' : '✎ Edit list'}</button></div>
+      ${sRosterNew ? `<div class="srow"><input type="text" id="sRoName" placeholder="New player's name" maxlength="24"><button class="sbtn go" id="sRoOk">Add</button><button class="sbtn" id="sRoNo">Cancel</button></div>` : ''}
       <div class="srow" style="margin-top:14px"><button class="sbtn go big" id="sStart">▶ Start</button>
       ${SC.rounds.length ? '<button class="sbtn big" id="sBack">Back to the scores</button>' : ''}</div>`;
     return;
@@ -1183,6 +1341,83 @@ function renderScores() {
     <div id="sEntry"></div>
     <table class="stable"><thead>${head}</thead><tbody>${rows || ''}</tbody><tfoot>${foot}</tfoot></table>` +
     (SC.rounds.length ? '' : '<div class="mnote">Tap <b>＋ Round 1</b> after the first round to write the scores.</div>');
+}
+const fmtDay = ms => new Date(ms).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+const fmtTime = ms => new Date(ms).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+function histPeople() {                         // everyone in the history, most games first
+  const c = {};
+  for (const h of HIST) for (const p of h.players) { const k = nkey(p.name); (c[k] = c[k] || { name: p.name, n: 0 }).n++; }
+  return Object.values(c).sort((a, b) => b.n - a.n);
+}
+function renderHistory(b) {
+  const live = SC && SC.id;
+  const list = HIST.filter(h => !sHistWho || h.players.some(p => nkey(p.name) === sHistWho));
+  if (!HIST.length) { b.innerHTML = '<div class="mnote">No games yet. Every game you score is kept here – who played, the rounds and who won.</div>'; return; }
+  let day = '', html = `<div class="hfil"><button data-hw="" class="${sHistWho ? '' : 'on'}">Everyone</button>${histPeople().map(p =>
+    `<button data-hw="${esc(nkey(p.name))}" class="${sHistWho === nkey(p.name) ? 'on' : ''}">${esc(p.name)} · ${p.n}</button>`).join('')}</div>`;
+  for (const h of list) {
+    const d = fmtDay(h.at);
+    if (d !== day) { day = d; html += `<div class="ghead">${esc(d)}</div>`; }
+    const order = h.players.map((p, i) => i).sort((x, y) => h.low ? h.players[x].total - h.players[y].total : h.players[y].total - h.players[x].total);
+    const isLive = live && h.id === SC.id && !h.finished;
+    html += `<div class="hcard"><div class="htop" data-ho="${h.id}"><b>${esc(h.game)}</b>
+      <span>${fmtTime(h.at)} · ${h.rounds.length} round${h.rounds.length === 1 ? '' : 's'} · ${h.low ? 'lowest' : 'highest'} wins${h.target ? ' · to ' + h.target : ''}</span>
+      ${isLive ? '<em class="tag live">playing now</em>' : h.finished ? '' : '<em class="tag">not finished</em>'}
+      <button data-hdel="${h.id}" aria-label="Delete">🗑</button></div>
+      <div class="hpl" data-ho="${h.id}">${order.map(i => { const p = h.players[i], w = h.win.includes(i);
+        return `<span class="${w ? 'w' : ''}">${w ? '👑' : `<i style="background:${p.color}"></i>`}${esc(p.name)} <em>${p.total}</em></span>`; }).join('')}</div>
+      ${sHistOpen === h.id ? `<table class="stable"><thead><tr><th>#</th>${h.players.map(p => `<th><i style="background:${p.color}"></i>${esc(p.name)}</th>`).join('')}</tr></thead>
+        <tbody>${h.rounds.map((r, ri) => `<tr><td class="rn">${ri + 1}</td>${h.players.map((_, i) => `<td>${r[i] === '' || r[i] == null ? '·' : r[i]}</td>`).join('')}</tr>`).join('')}</tbody>
+        <tfoot><tr><td class="rn">Total</td>${h.players.map((p, i) => `<td class="${h.win.includes(i) ? 'lead' : ''}">${p.total}</td>`).join('')}</tr></tfoot></table>` : ''}
+    </div>`;
+  }
+  b.innerHTML = html + (list.length ? '<div class="help" style="margin:8px 2px">Tap a game to see its rounds.</div>' : '<div class="mnote">No games with this player.</div>');
+}
+function renderStats(b) {
+  const done = HIST.filter(h => h.finished || !(SC && h.id === SC.id));   // the game being played counts once it's over
+  const games = [...new Set(done.map(h => h.game))];
+  if (sStatGame && !games.includes(sStatGame)) sStatGame = '';
+  const L = done.filter(h => !sStatGame || h.game === sStatGame);
+  if (!done.length) { b.innerHTML = '<div class="mnote">Stats show up after your first game: wins, win rate, places, averages and records for every player.</div>'; return; }
+  const P = {}, one = !!sStatGame;
+  let rounds = 0, bigRound = null, bestGame = null;
+  for (const h of L) {
+    rounds += h.rounds.length;
+    const ranked = h.players.map(p => p.total);
+    h.players.forEach((p, i) => {
+      const k = nkey(p.name);
+      const s = P[k] = P[k] || { name: p.name, color: p.color, n: 0, w: 0, place: 0, sum: 0, rounds: 0, best: null, worst: null, last: 0, per: {} };
+      const place = 1 + ranked.filter(v => h.low ? v < p.total : v > p.total).length;
+      s.n++; s.place += place; s.sum += p.total; s.rounds += h.rounds.length; s.last = Math.max(s.last, h.end || h.at);
+      if (h.win.includes(i)) s.w++;
+      s.per[h.game] = (s.per[h.game] || 0) + 1;
+      const better = (a, c) => a == null || (h.low ? c < a : c > a);
+      if (better(s.best, p.total)) s.best = p.total;
+      if (s.worst == null || (h.low ? p.total > s.worst : p.total < s.worst)) s.worst = p.total;
+      for (const r of h.rounds) { const v = Number(r[i]); if (!isNaN(v) && r[i] !== '' && (!bigRound || v > bigRound.v)) bigRound = { v, name: p.name, game: h.game }; }
+      if (h.win.includes(i) && (!bestGame || (h.low ? p.total < bestGame.v : p.total > bestGame.v))) bestGame = { v: p.total, name: p.name, game: h.game, at: h.at };
+    });
+  }
+  const rows = Object.values(P).sort((a, b) => b.w - a.w || b.w / b.n - a.w / a.n || a.place / a.n - b.place / b.n);
+  const most = rows.slice().sort((a, b) => b.n - a.n)[0];
+  const rate = rows.filter(r => r.n >= 3).sort((a, b) => b.w / b.n - a.w / a.n)[0];
+  const tile = (label, big, small) => `<div class="gs"><span>${label}</span><b>${big}</b>${small ? `<small>${small}</small>` : ''}</div>`;
+  b.innerHTML = `<div class="hfil"><button data-sg="" class="${sStatGame ? '' : 'on'}">All games</button>${games.map(g =>
+      `<button data-sg="${esc(g)}" class="${sStatGame === g ? 'on' : ''}">${esc(g)}</button>`).join('')}</div>
+    <div class="gstat">${tile('Games played', L.length, `${rounds} rounds`)}
+      ${rows[0] ? tile('Most wins', '👑 ' + esc(rows[0].name), `${rows[0].w} win${rows[0].w === 1 ? '' : 's'} of ${rows[0].n}`) : ''}
+      ${rate ? tile('Best win rate', esc(rate.name), `${Math.round(100 * rate.w / rate.n)}% · ${rate.n} games`) : ''}
+      ${most ? tile('Most games', esc(most.name), `${most.n} games`) : ''}
+      ${one && bestGame ? tile('Best winning score', bestGame.v, `${esc(bestGame.name)} · ${fmtDay(bestGame.at)}`) : ''}
+      ${one && bigRound ? tile('Biggest round', bigRound.v, esc(bigRound.name)) : ''}</div>
+    <div style="overflow:auto"><table class="stable ststbl"><thead><tr><th>Player</th><th>Games</th><th>Wins</th><th>Win rate</th><th>Avg place</th>
+      ${one ? '<th>Avg points</th><th>Best</th><th>Worst</th><th>Per round</th>' : '<th>Plays most</th>'}<th>Last played</th></tr></thead>
+    <tbody>${rows.map((r, i) => { const wr = Math.round(100 * r.w / r.n), fav = Object.entries(r.per).sort((a, b) => b[1] - a[1])[0];
+      return `<tr class="${i === 0 && r.w ? 'top' : ''}"><td><i style="display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:${r.color}"></i>${i === 0 && r.w ? '👑 ' : ''}${esc(r.name)}</td>
+        <td>${r.n}</td><td>${r.w}</td><td>${wr}%<span class="m"><u style="width:${wr}%"></u></span></td><td>${(r.place / r.n).toFixed(1)}</td>
+        ${one ? `<td>${Math.round(r.sum / r.n)}</td><td>${r.best}</td><td>${r.worst}</td><td>${r.rounds ? (r.sum / r.rounds).toFixed(1) : '–'}</td>`
+              : `<td>${fav ? esc(fav[0]) + ' · ' + fav[1] : ''}</td>`}<td>${fmtDay(r.last)}</td></tr>`; }).join('')}</tbody></table></div>
+    <div class="help" style="margin:10px 2px">Finished games only (a game counts when it reaches its target or you start a new one). Ties count as a win for each.${one ? '' : ' Pick a game above for points, best and worst scores.'}</div>`;
 }
 let sVals = [], sSel = 0;
 // "6 + 6 + 9 - 2" -> 19 (numbers with + and −; anything else is ignored)
@@ -1229,33 +1464,91 @@ $('sBody').addEventListener('click', async e => {
   const t = e.target.closest('button, tr.rd');
   if (!t || t.dataset.key || t.closest('[data-pl]')) return;
   const id = t.id;
-  if (t.dataset.g) { scNew(t.dataset.g, true); sPickColor = -1; return renderScores(); }
+  if (t.dataset.rg) { sRuleGame = t.dataset.rg; sRuleEdit = false; return renderScores(); }
+  if (id === 'sRuleEd') { sRuleEdit = true; renderScores(); return; }
+  if (id === 'sRuleNo') { sRuleEdit = false; return renderScores(); }
+  if (id === 'sRuleSave' || id === 'sRuleReset') {
+    const gid = sRuleGame || SC.game.id;
+    if (id === 'sRuleReset') delete RULES[gid]; else RULES[gid] = $('sRuleTxt').value.trim();
+    store.set('rules', JSON.stringify(RULES)); sRuleEdit = false; return renderScores();
+  }
+  if (t.dataset.hw != null) { sHistWho = t.dataset.hw; return renderScores(); }
+  if (t.dataset.sg != null) { sStatGame = t.dataset.sg; return renderScores(); }
+  if (t.dataset.hdel) {
+    const h = HIST.find(x => x.id === t.dataset.hdel);
+    if (h && await ask('Delete this game from the history?', `${h.game} · ${fmtDay(h.at)} ${fmtTime(h.at)} · ${h.players.map(p => p.name).join(', ')}`, 'Delete', '#b3261e')) {
+      HIST = HIST.filter(x => x.id !== h.id); store.set('history', JSON.stringify(HIST));
+      if (SC.id === h.id) { SC.id = ''; scSave(); }
+    }
+    return renderScores();
+  }
+  if (t.dataset.ro != null) {
+    const n = t.dataset.ro, k = nkey(n);
+    if (sRosterEdit) {
+      if (await ask(`Remove ${n} from the list?`, 'Their games stay in the history.', 'Remove', '#b3261e')) { roster = roster.filter(r => nkey(r) !== k); rosterSave(); }
+      return renderScores();
+    }
+    const at = SC.players.findIndex(p => nkey(p.name) === k);
+    if (at >= 0) {
+      if (SC.players.length > 1) { SC.players.splice(at, 1); SC.rounds = SC.rounds.map(r => r.filter((_, j) => j !== at)); }
+    } else {
+      const free = SC.players.findIndex(p => placeholder(p.name));
+      if (free >= 0) SC.players[free].name = n;
+      else if (SC.players.length < 10) { const i = SC.players.length; SC.players.push({ name: n, color: PALETTE.find(c => !SC.players.some(p => p.color === c)) || PALETTE[i % PALETTE.length] }); SC.rounds = SC.rounds.map(r => r.concat([''])); }
+    }
+    scSave(); return renderScores();
+  }
+  if (id === 'sRoEdit') { sRosterEdit = !sRosterEdit; sRosterNew = false; return renderScores(); }
+  if (id === 'sRoAdd') { sRosterNew = true; renderScores(); setTimeout(() => $('sRoName') && $('sRoName').focus(), 50); return; }
+  if (id === 'sRoNo') { sRosterNew = false; return renderScores(); }
+  if (id === 'sRoOk') {
+    const n = $('sRoName').value.trim();
+    if (!n) return;
+    if (!rosterAdd(n)) toast(placeholder(n) ? 'Pick a real name' : `${n} is already on the list`);
+    sRosterNew = false; renderScores();
+    const btn = document.querySelector(`#sBody [data-ro="${CSS.escape(n)}"]`);
+    if (btn && !btn.classList.contains('on')) btn.click();             // and seat them
+    return;
+  }
+  if (t.dataset.g) { if (SC.rounds.length) scArchive(true); scNew(t.dataset.g, true); sPickColor = -1; return renderScores(); }
   if (id === 'sLow' || id === 'sHigh') { SC.game.low = id === 'sLow'; scSave(); return renderScores(); }
   if (id === 'sMinus' && SC.players.length > 1) { SC.players.pop(); SC.rounds = SC.rounds.map(r => r.slice(0, SC.players.length)); scSave(); return renderScores(); }
-  if (id === 'sPlus' && SC.players.length < 10) { const i = SC.players.length; SC.players.push({ name: SC.game.teams ? `Team ${'ABCDEFGHIJ'[i]}` : `Player ${i + 1}`, color: PALETTE[i % PALETTE.length] }); scSave(); return renderScores(); }
+  if (id === 'sPlus' && SC.players.length < 10) {
+    const i = SC.players.length, next = roster.find(r => !SC.players.some(p => nkey(p.name) === nkey(r)));
+    SC.players.push({ name: SC.game.teams ? `Team ${'ABCDEFGHIJ'[i]}` : next || `Player ${i + 1}`, color: PALETTE.find(c => !SC.players.some(p => p.color === c)) || PALETTE[i % PALETTE.length] });
+    SC.rounds = SC.rounds.map(r => r.concat(['']));
+    scSave(); return renderScores();
+  }
   if (t.dataset.col != null) { sPickColor = sPickColor === Number(t.dataset.col) ? -1 : Number(t.dataset.col); return renderScores(); }
   if (t.dataset.pc) { SC.players[sPickColor].color = t.dataset.pc; sPickColor = -1; scSave(); return renderScores(); }
   if (id === 'sStart') {
     SC.game.name = $('sGName').value.trim() || SC.game.name;
     SC.game.target = Number($('sTarget').value) || 0;
-    SC.started = true; sSetup = false; scSave(); return renderScores();
+    if (!SC.game.teams) for (const p of SC.players) rosterAdd(p.name);       // new names join the list
+    if (!SC.id) { SC.id = Date.now().toString(36); SC.startedAt = Date.now(); }
+    SC.started = true; sSetup = false; scSave(); scArchive(); return renderScores();
   }
   if (id === 'sBack') { sSetup = false; return renderScores(); }
   if (id === 'sSet') { sSetup = true; return renderScores(); }
-  if (id === 'sReset' && await ask('Start a new game?', 'Same game and players; all scores are cleared.', 'New game', '#1a6fd1')) { SC.rounds = []; scSave(); return renderScores(); }
-  if (id === 'sUndo' && SC.rounds.length && await ask('Remove the last round?', '', 'Remove', '#b3261e')) { SC.rounds.pop(); scSave(); return renderScores(); }
+  if (id === 'sReset' && await ask('Start a new game?', 'Same game and players. This one is kept in the history.', 'New game', '#1a6fd1')) { scArchive(true); scFresh(); return renderScores(); }
+  if (id === 'sUndo' && SC.rounds.length && await ask('Remove the last round?', '', 'Remove', '#b3261e')) { SC.rounds.pop(); scSave(); scArchive(); return renderScores(); }
   if (id === 'sAdd') return sEntry(-1);
   if (t.matches('tr.rd')) return sEntry(Number(t.dataset.r));
   if (id === 'sCancel') { $('sEntry').innerHTML = ''; return; }
-  if (id === 'sDel') { SC.rounds.splice(sEditRow, 1); scSave(); return renderScores(); }
+  if (id === 'sDel') { SC.rounds.splice(sEditRow, 1); scSave(); scArchive(); return renderScores(); }
   if (id === 'sSave') {
     const vals = SC.players.map((_, i) => { const r = sCalc(sVals[i]); return r == null ? '' : r; });
     if (sEditRow >= 0) SC.rounds[sEditRow] = vals; else SC.rounds.push(vals);
-    scSave(); renderScores();
+    scSave(); scArchive(); renderScores();
     const st = sStatus();
     if (st.over) toast(`🏆 ${SC.players[st.winner].name} wins!`);
   }
 });
+$('sBody').addEventListener('click', e => {
+  const h = e.target.closest('[data-ho]');
+  if (h && !e.target.closest('button')) { sHistOpen = sHistOpen === h.dataset.ho ? '' : h.dataset.ho; renderScores(); }
+});
+for (const x of document.querySelectorAll('#sTabs button')) x.addEventListener('click', () => { sView = x.dataset.sv; $('sEntry') && ($('sEntry').innerHTML = ''); renderScores(); $('sBody').scrollTop = 0; });
 $('sBody').addEventListener('input', e => {
   if (e.target.dataset.name != null) { SC.players[e.target.dataset.name].name = e.target.value; scSave(); }
 });
@@ -1281,8 +1574,8 @@ function openGames(on) {
   if (on) jsend(15, { a: 'games' });
   jsend(15, { a: 'game_sub', on });
 }
-for (const b of document.querySelectorAll('.gtabs button')) b.addEventListener('click', () => {
-  document.querySelectorAll('.gtabs button').forEach(x => x.classList.toggle('on', x === b));
+for (const b of document.querySelectorAll('#games .gtabs button')) b.addEventListener('click', () => {
+  document.querySelectorAll('#games .gtabs button').forEach(x => x.classList.toggle('on', x === b));
   document.querySelectorAll('.gpage').forEach(p => p.classList.toggle('show', p.id === 'gp-' + b.dataset.gp));
 });
 const pct = v => v == null ? '–' : v + '%';
@@ -1357,6 +1650,7 @@ function padSvg(kind) {
 }
 
 function onGames(m) {
+  if (m.t === 'backup') return bkRestore(m);
   if (m.t === 'games') {
     gGames = (m.games || []).filter(g => g.src === 'steam');
     renderGames();
@@ -1414,7 +1708,6 @@ for (const b of document.querySelectorAll('#games [data-launch]')) b.addEventLis
   jsend(15, { a: 'open', what: b.dataset.launch }); toast('Opening on the PC…');
 });
 $('gBP').addEventListener('click', () => jsend(15, { a: 'bigpicture' }));
-for (const b of document.querySelectorAll('#games [data-cap]')) b.addEventListener('click', () => jsend(15, { a: 'capture', what: b.dataset.cap }));
 tap('bGames', () => { if (gOpen) return openGames(false); closeAll('games'); openGames(true); });
 tap('gClose', () => openGames(false));
 $('games').addEventListener('click', e => { if (e.target === $('games')) openGames(false); });

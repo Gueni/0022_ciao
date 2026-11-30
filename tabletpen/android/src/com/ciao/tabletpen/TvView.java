@@ -26,17 +26,24 @@ class TvView {
     // ("you need the app"), so it keeps the full site – just bigger, so it feels like the tablet app.
     private static final String UA_TABLET = "Mozilla/5.0 (Linux; Android 10; AGS6-W09) AppleWebKit/537.36 "
             + "(KHTML, like Gecko) Chrome/114.0.5735.196 Safari/537.36";
-    private static int zoom(String svc) { return "prime".equals(svc) ? 110 : 135; }
-    // narrowest page each site lays out properly; any narrower and its right edge gets cut off
-    private static int minCss(String svc) { return "prime".equals(svc) ? 640 : 1000; }
-    private int curScale;
+    // Both sites say "width=device-width", so the WebView's own zoom does nothing: the page's viewport
+    // is set instead. SIZE < 1 = everything a bit smaller (more fits), and the page always fills the width.
+    private static final float SIZE = 0.85f;
+    private int availPx;
 
-    /** Zoom (WebView percent) that is as big as we like, but never wider than the space we have. */
-    private int fitScale(String svc, int availPx) {
+    private int cssWidth() {
         float d = act.getResources().getDisplayMetrics().density;
-        float want = d * zoom(svc);
-        float fit = availPx * 100f / minCss(svc);
-        return Math.max(50, Math.round(Math.min(want, fit)));
+        return Math.max(360, Math.round(availPx / (d * SIZE)));
+    }
+
+    /** Sets (and keeps, if the site rewrites it) the page's viewport to our width. */
+    private void fit() {
+        if (web == null || availPx <= 0) return;
+        web.evaluateJavascript("(function(w){window.__tpW=w;function a(){var m=document.querySelector('meta[name=viewport]');"
+                + "if(!m){m=document.createElement('meta');m.name='viewport';(document.head||document.documentElement).appendChild(m);}"
+                + "var c='width='+window.__tpW;if(m.content!==c)m.content=c;}a();if(!window.__tpObs&&document.head){window.__tpObs="
+                + "new MutationObserver(a);window.__tpObs.observe(document.head,{childList:true,subtree:true,attributes:true,"
+                + "attributeFilter:['content']});}})(" + cssWidth() + ")", null);
     }
 
     // The watcher that runs inside Netflix / Prime Video (assets/tv_watch.js): catches "Play" and asks the app.
@@ -82,7 +89,7 @@ class TvView {
         s.setDatabaseEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(true);
         s.setUserAgentString(UA);
-        s.setLoadWithOverviewMode(false);
+        s.setLoadWithOverviewMode(true);                                             // wide viewport: fit to width
         s.setUseWideViewPort(true);
 
         web.setBackgroundColor(Color.BLACK);
@@ -102,6 +109,7 @@ class TvView {
                     }
                     return true;                                                         // never jump to other apps
                 }
+                if (otherService(u)) return true;                                        // the other service's leftovers
                 if (u.matches(".*netflix\\.com/watch/.*") || u.matches(".*(primevideo|amazon)\\.[a-z.]+/.*(/watch|autoplay=1).*")) {
                     host.tvPlay(u);                                                      // full page loads too
                     return true;
@@ -111,12 +119,16 @@ class TvView {
 
             @Override
             public void onPageFinished(WebView v, String url) {
+                if (otherService(url)) { v.loadUrl(home()); return; }
+                if (clearOnLoad) { clearOnLoad = false; v.clearHistory(); }                // "back" stays inside this service
                 v.evaluateJavascript(watcher(), null);
+                fit();
             }
 
             @Override
             public void doUpdateVisitedHistory(WebView v, String url, boolean reload) {
                 lastUrl = url;                                                           // also in-page navigation
+                fit();
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
@@ -139,21 +151,26 @@ class TvView {
         shown = on;
         web.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
         int rootW = root.getWidth() > 0 ? root.getWidth() : act.getResources().getDisplayMetrics().widthPixels;
-        String s = svc != null ? svc : service;
-        int scale = s == null ? 0 : fitScale(s, rootW - leftPx);
+        availPx = rootW - leftPx;
         if (on && svc != null && !svc.equals(service)) {
             service = svc;
+            web.stopLoading();
             web.getSettings().setUserAgentString("prime".equals(svc) ? UA_TABLET : UA);
-            web.setInitialScale(scale);
-            curScale = scale;
+            clearOnLoad = true;
             web.loadUrl(home());
-        } else if (on && scale > 0 && curScale > 0 && Math.abs(scale - curScale) > 2) {
-            // the space changed (key bar, rotation): re-fit the page without reloading it
-            web.setInitialScale(scale);
-            web.zoomBy(scale / (float) curScale);
-            curScale = scale;
+        } else if (on) {
+            fit();                                                                       // the space may have changed
         }
         if (on) web.requestFocus();
+    }
+
+    private boolean clearOnLoad;
+
+    /** A page of the service we are NOT showing (e.g. a late Netflix redirect after switching to Prime). */
+    private boolean otherService(String u) {
+        if (u == null || service == null) return false;
+        boolean nf = u.contains("netflix.com"), pv = u.contains("primevideo.") || u.contains("amazon.");
+        return "prime".equals(service) ? nf : pv;
     }
 
     private String home() {
@@ -162,7 +179,7 @@ class TvView {
 
     void nav(String cmd) {
         if (web == null) return;
-        if ("home".equals(cmd)) web.loadUrl(home());
+        if ("home".equals(cmd) || otherService(lastUrl)) web.loadUrl(home());
         else if (web.canGoBack()) web.goBack();
         else web.loadUrl(home());
     }

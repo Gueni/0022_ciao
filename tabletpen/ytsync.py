@@ -115,6 +115,8 @@ class YtSync:
     def _hide(self):
         """Keep the player window off-screen, out of the taskbar / Alt+Tab, never minimized."""
         wins = windows_of(self.pids())
+        if getattr(self, "on_pc", False):
+            return                                             # being watched on the PC screen
         if time.monotonic() < getattr(self, "_signin_until", 0):
             # the user is signing in on the PC: leave it alone until they minimize or close it
             if not any(user32.IsIconic(h) for h in wins):
@@ -171,9 +173,111 @@ class YtSync:
         if time.monotonic() - getattr(self, "_hid_at", 0) > 5:      # someone minimized / moved it: put it back
             self._hid_at = time.monotonic()
             self._hide()
+        if getattr(self, "_refull", False) and getattr(self, "full", False) and str(res).startswith(("ok", "paused")):
+            self._refull = False                                       # a new video page: make it fill the screen again
+            self._fill(True)
         if res == "nav" and time.monotonic() - self.nav_at > 2:
             self.nav_at = time.monotonic()
+            self._refull = getattr(self, "full", False)
             self.cdp.call("Page.navigate", {"url": f"https://www.youtube.com/watch?v={vid}&t={int(target)}s"})
+
+    # ---- "watch on the PC": the same player, on the PC screen in fullscreen (the tablet stays the remote)
+    def show_on_pc(self, on):
+        self.ensure()
+        self.on_pc = bool(on)
+        wins = windows_of(self.pids())
+        if on:
+            sw, shh = user32.GetSystemMetrics(0), user32.GetSystemMetrics(1)       # the main screen
+            for h in wins:
+                ex = user32.GetWindowLongW(h, -20)
+                user32.ShowWindow(h, 0)
+                user32.SetWindowLongW(h, -20, (ex & ~0x80 & ~0x08000000) | 0x40000)   # a normal window again
+                user32.SetWindowPos(h, 0, 0, 0, sw, shh, 0x04)
+                user32.ShowWindow(h, 3)                                             # maximized
+                user32.keybd_event(0x12, 0, 0, 0)
+                user32.keybd_event(0x12, 0, 2, 0)
+                user32.SetForegroundWindow(h)
+            time.sleep(0.3)
+            self._front(False)
+            log("[yt] watching on the PC")
+            return True
+        try:
+            self.set_full(False)
+        except Exception:
+            pass
+        for h in wins:
+            user32.ShowWindow(h, 9)                                                 # un-maximize, then hide again
+        time.sleep(0.3)
+        self._hide()
+        log("[yt] back to the tablet")
+        return False
+
+    # ---- fullscreen on the PC. The page's own fullscreen needs the window to have focus, which Windows often
+    # won't give a window that a background app brings up - so: the browser window goes fullscreen (like F11,
+    # no focus needed) and the video is made to fill it.
+    # every part of the page is hidden except the player, which covers the window (YouTube's own layers would
+    # otherwise paint the side list and the title over it)
+    FILL = ("html,body,ytd-app{background:#000!important;overflow:hidden!important}"
+            "body *{visibility:hidden!important}"
+            "#movie_player,#movie_player *{visibility:inherit!important}"
+            "#movie_player{visibility:visible!important;position:fixed!important;inset:0!important;width:100vw!important;"
+            "height:100vh!important;z-index:2147483647!important;background:#000!important}"
+            # the video itself: centred in the whole window, whatever size YouTube last gave it
+            "#movie_player .html5-video-container{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}"
+            "#movie_player video{position:absolute!important;left:0!important;top:0!important;width:100%!important;"
+            "height:100%!important;object-fit:contain!important}")
+
+    def _front(self, stay_on_top):
+        """Puts the player in front of everything. Windows won't let a background app simply hand focus to a
+        window, but it does allow "always on top": used while fullscreen, else just to jump to the front."""
+        k32 = ctypes.windll.kernel32
+        for h in windows_of(self.pids()):
+            if not user32.IsWindowVisible(h):
+                continue
+            fg = user32.GetForegroundWindow()
+            ft = user32.GetWindowThreadProcessId(fg, None)
+            me = k32.GetCurrentThreadId()
+            attached = ft and ft != me and user32.AttachThreadInput(me, ft, True)
+            user32.BringWindowToTop(h)
+            user32.SetForegroundWindow(h)
+            if attached:
+                user32.AttachThreadInput(me, ft, False)
+            user32.SetWindowPos(h, ctypes.c_void_p(-1), 0, 0, 0, 0, 0x1 | 0x2)          # TOPMOST, keep place/size
+            if not stay_on_top:
+                user32.SetWindowPos(h, ctypes.c_void_p(-2), 0, 0, 0, 0, 0x1 | 0x2 | 0x10)   # NOTOPMOST: stays in front
+
+    def _fill(self, on):
+        self.cdp.js("(function(on,css){var s=document.getElementById('tpfill');"
+                    "if(on&&!s){s=document.createElement('style');s.id='tpfill';s.textContent=css;document.documentElement.appendChild(s);}"
+                    "if(!on&&s)s.remove();window.dispatchEvent(new Event('resize'));"
+                    "setTimeout(function(){window.dispatchEvent(new Event('resize'))},400);})"
+                    f"({'true' if on else 'false'},{json.dumps(self.FILL)})")
+
+    def set_full(self, on):
+        self.full = bool(on)
+        if not self._alive():
+            return False
+        w = self.cdp.call("Browser.getWindowForTarget").get("windowId")
+        if on:
+            self.cdp.call("Browser.setWindowBounds", {"windowId": w, "bounds": {"windowState": "fullscreen"}})
+            self._fill(True)
+            time.sleep(0.2)
+            self._front(True)
+        else:
+            if self.cdp.js("!!document.fullscreenElement"):
+                self.cdp.js("document.exitFullscreen()")
+            self._fill(False)
+            for h in windows_of(self.pids()):                  # not "always on top" any more
+                user32.SetWindowPos(h, ctypes.c_void_p(-2), 0, 0, 0, 0, 0x1 | 0x2 | 0x10)
+            self.cdp.call("Browser.setWindowBounds", {"windowId": w, "bounds": {"windowState": "normal"}})
+            if getattr(self, "on_pc", False):
+                self.cdp.call("Browser.setWindowBounds", {"windowId": w, "bounds": {"windowState": "maximized"}})
+                self._front(False)                         # no longer on top of everything, still in front
+        time.sleep(0.3)
+        state = self.cdp.call("Browser.getWindowBounds", {"windowId": w}).get("bounds", {}).get("windowState")
+        filled = bool(self.cdp.js("!!document.getElementById('tpfill')"))
+        log(f"[yt] fullscreen {'on' if on else 'off'}: window {state}, video fills: {filled}")
+        return state == "fullscreen" and filled if on else state != "fullscreen"
 
     # ---- sign-in sharing
     def cookies(self):

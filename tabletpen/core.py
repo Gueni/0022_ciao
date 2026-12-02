@@ -411,6 +411,14 @@ class Core:
                 cookies = await asyncio.to_thread(self.yt.cookies)
                 if cookies:
                     await link.send_big(b"\x32" + json.dumps(cookies).encode())
+            elif a == "yt_pc" and self.yt:                       # YouTube: watch on the PC screen / back
+                on = bool(req.get("on"))
+                await asyncio.to_thread(self.yt.show_on_pc, on)
+                await link.send(bytes([0x10]) + json.dumps({"toast": "Playing on the PC screen – the tablet is the remote" if on else "Back on the tablet"}).encode())
+            elif a == "yt_full" and self.yt:                     # YouTube on the PC: fullscreen on / off
+                on = bool(req.get("on"))
+                ok = await asyncio.to_thread(self.yt.set_full, on)
+                await link.send(bytes([0x10]) + json.dumps({"toast": ("Fullscreen on the PC" if on else "Fullscreen off") if ok else "Couldn't change fullscreen on the PC"}).encode())
             elif a == "yt_signin" and self.yt:
                 await asyncio.to_thread(self.yt.show_for_signin)
                 await link.send(b"" + json.dumps({"toast": "Sign in to YouTube on the PC once – the tablet then uses that account"}).encode())
@@ -454,6 +462,14 @@ class Core:
             elif a == "rumble":
                 import games
                 await asyncio.to_thread(games.rumble, int(req.get("slot", 0)))
+            # ---- sound output of the PC (speakers / headphones / TV ...)
+            elif a in ("audio_list", "audio_set"):
+                import audio
+                if a == "audio_set" and req.get("id"):
+                    name = await asyncio.to_thread(audio.set_output, str(req["id"]))
+                    await link.send(bytes([0x10]) + json.dumps({"toast": f"PC sound now plays on {name}" if name else "Couldn't switch the sound"}).encode())
+                devs = await asyncio.to_thread(audio.outputs)
+                await link.send_big(bytes([0x34]) + json.dumps({"t": "audio", "devs": devs}).encode())
             # ---- backup of the tablet's data (scores, history, players, settings) - Google Drive / OneDrive
             elif a == "backup_put":
                 import backup

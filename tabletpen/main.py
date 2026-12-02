@@ -130,9 +130,9 @@ def main():
     from core import DATA_DIR
     os.makedirs(DATA_DIR, exist_ok=True)
     log_path = os.path.join(DATA_DIR, "log.txt")
+    single_instance()            # first: a second copy must not wipe the running one's log
     if "--console" not in sys.argv and sys.stdout is None:   # windowed exe: log to a file instead
         sys.stdout = sys.stderr = open(log_path, "w", buffering=1, encoding="utf-8")
-    single_instance()
     penlib.make_dpi_aware()
 
     from core import Core, log

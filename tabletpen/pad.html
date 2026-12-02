@@ -71,6 +71,13 @@
   .rules b { color: #f0b429; }
   #sRuleTxt { width: 100%; min-height: 50vh; border-radius: 12px; border: 1px solid #333; background: #101014; color: var(--fg); padding: 14px;
     font-size: 17px; line-height: 1.5; -webkit-user-select: text; user-select: text; outline: none; }
+  #audList button { display: flex; align-items: center; gap: 14px; width: 100%; border: 2px solid transparent; border-radius: 14px;
+    background: #1f1f25; color: var(--fg); padding: 14px 16px; margin-bottom: 8px; font-size: 17px; text-align: left; }
+  #audList button i { font-style: normal; font-size: 26px; width: 34px; text-align: center; }
+  #audList button span { flex: 1; }
+  #audList button.on { border-color: var(--acc); background: #1b2a3d; font-weight: 700; }
+  #audList button.on::after { content: '✓'; color: var(--acc); font-size: 22px; }
+  #audList button.busy { opacity: .5; }
   .ststbl td:first-child, .ststbl th:first-child { text-align: left; }
   .ststbl td .m { display: inline-block; width: 70px; height: 6px; border-radius: 3px; background: #2a2a31; vertical-align: middle; margin-left: 8px; overflow: hidden; }
   .ststbl td .m u { display: block; height: 100%; background: #f0b429; }
@@ -96,6 +103,9 @@
     font-size: 20px; text-align: center; -webkit-user-select: text; user-select: text; outline: none; }
   .sentry .pm { width: 40px; height: 46px; border: 0; border-radius: 10px; background: var(--btn); color: var(--fg); font-size: 18px; }
   body.yt #bar .ytnav { display: flex; }
+  #bar #bYtPC.on, #bar #bYtFull.on { background: #c4302b; color: #fff; }
+  body.yt #bar #bYtFull { display: none; }
+  body.yt.ytpc #bar #bYtFull { display: flex; }
   #bar button.on { background: var(--acc); color: #fff; }
   #bar button.on small { color: #e6f1ff; }
   #bar .sp { flex: 1; min-height: 6px; }
@@ -306,6 +316,8 @@
   <button id="bYT"><svg viewBox="0 0 28 20" width="30" height="22"><rect width="28" height="20" rx="5" fill="#FF0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><small>youtube</small></button>
   <button id="bYtBack" class="ytnav">◀<small>back</small></button>
   <button id="bYtHome" class="ytnav">⌂<small>home</small></button>
+  <button id="bYtPC" class="ytnav" title="Watch it on the PC screen; press again to come back">🖥<small>on PC</small></button>
+  <button id="bYtFull" class="ytnav" title="Fullscreen on the PC, on / off">⛶<small>full</small></button>
   <button id="bNF"><svg viewBox="0 0 24 24" width="28" height="28"><rect width="24" height="24" rx="5" fill="#000"/><path d="M7.2 3.5h3l3.6 10V3.5h3v17h-2.9L10.2 10.3v10.2h-3z" fill="#E50914"/></svg><small>netflix</small></button>
   <button id="bPV"><svg viewBox="0 0 24 24" width="28" height="28"><rect width="24" height="24" rx="5" fill="#00A8E1"/><text x="12" y="11.2" font-size="7" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">prime</text><text x="12" y="17" font-size="5.2" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">video</text><path d="M6.5 18.8 Q12 21.6 17.5 18.8" stroke="#fff" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg><small>prime</small></button>
   <button id="bTvBack" class="tvnav">◀<small>back</small></button>
@@ -402,6 +414,7 @@
     <button data-k="174">🔉</button>
     <button data-k="173">🔇</button>
     <button data-k="175">🔊</button>
+    <button id="bOut" class="wide" title="Where the PC's sound plays">🎧 Output</button>
     <button data-k="122" class="care" title="Can change the game's fullscreen">F11</button>
   </div>
 </div>
@@ -502,6 +515,11 @@
     <div class="ghead">Your games</div>
     <div class="ggrid" id="gGrid"><div class="mnote">Loading your Steam and Epic games…</div></div>
   </div>
+</div></div>
+<div id="audio" class="sheet"><div class="card" style="width:min(560px,92vw)">
+  <header><h2>🎧 PC sound plays on…</h2><button class="x" id="audClose" aria-label="Close">✕</button></header>
+  <div id="audList"><div class="mnote">Asking the PC…</div></div>
+  <div class="help">Switches the Windows default output – games, YouTube, Netflix and everything else follow it.</div>
 </div></div>
 <div id="tvPick" class="sheet"><div class="card">
   <header><h2>📺 What do you want to watch?</h2><button class="x" id="tvPickClose" aria-label="Close">✕</button></header>
@@ -695,6 +713,7 @@ function closeAll(keep) {
   if (keep !== 'link') $('sheet').classList.remove('show');
   if (keep !== 'set') $('setSheet').classList.remove('show');
   $('tvPick').classList.remove('show');
+  if (keep !== 'audio') $('audio').classList.remove('show');
   if (typeof mOpen !== 'undefined' && mOpen) openMedia(false);
   if (keep !== 'paint' && mode === 'paint') setMode('pen');
 }
@@ -1156,6 +1175,7 @@ function ytPlace() {
 function tabShow(which) {                           // 'yt' | 'tv' | null (back to the PC screen)
   const wasOpen = ytOpen || tvOpen;
   ytOpen = which === 'yt'; tvOpen = which === 'tv';
+  if (!ytOpen && ytPc) ytPcSet(false);              // leaving YouTube: the PC goes back to hiding
   if (which && typeof gOpen !== 'undefined' && gOpen) openGames(false);
   if (which) $('scores').classList.remove('show');
   if (which && mode !== 'pen') setMode('pen');
@@ -1165,6 +1185,26 @@ function tabShow(which) {                           // 'yt' | 'tv' | null (back 
   ytPlace();
   layout();
 }
+// YouTube "on PC": the PC's player comes up on its screen in fullscreen; the tablet keeps being the remote
+let ytPc = false;
+function ytPcSet(on) {
+  if (on && !ready()) return toast('Not connected to the PC');
+  ytPc = on;
+  document.body.classList.toggle('ytpc', on);
+  if (!on) ytFullSet(false, true);
+  $('bYtPC').classList.toggle('on', on);
+  $('bYtPC').querySelector('small').textContent = on ? 'back' : 'on PC';
+  jsend(15, { a: 'yt_pc', on });
+}
+tap('bYtPC', () => ytPcSet(!ytPc));
+let ytFull = false;
+function ytFullSet(on, quiet) {                    // quiet: only the button (the PC already leaves fullscreen)
+  ytFull = on;
+  $('bYtFull').classList.toggle('on', on);
+  $('bYtFull').querySelector('small').textContent = on ? 'exit' : 'full';
+  if (!quiet) jsend(15, { a: 'yt_full', on });
+}
+tap('bYtFull', () => ytFullSet(!ytFull));
 function ytShow(on) { tabShow(on ? 'yt' : null); }
 tap('bYT', () => { if (ytOpen) return tabShow(null); closeAll('yt'); tabShow('yt'); });
 
@@ -1177,6 +1217,31 @@ for (const b of document.querySelectorAll('#tvPick [data-svc]')) b.addEventListe
 });
 tap('tvPickClose', () => { $('tvPick').classList.remove('show'); if (ytOpen || tvOpen) ytPlace(); });
 $('tvPick').addEventListener('click', e => { if (e.target === $('tvPick')) $('tvPick').classList.remove('show'); });
+// ---------------------------------------------------------------- PC sound output
+const AUD_ICON = { speakers: '🔊', headphones: '🎧', tv: '📺', bluetooth: 'ᛒ' };
+function audRender(devs) {
+  $('audList').innerHTML = devs.length ? devs.map(d => `<button data-aud="${esc(d.id)}" class="${d.default ? 'on' : ''}"><i>${AUD_ICON[d.kind] || '🔊'}</i><span>${esc(d.name)}</span></button>`).join('')
+    : '<div class="mnote">No sound outputs found on the PC.</div>';
+}
+function audOpen(on) {
+  if (on) {
+    if (!ready()) return toast('Not connected to the PC');
+    closeAll(ytOpen || tvOpen ? 'tv' : 'audio');     // keep YouTube / Netflix / Prime: they come back when it closes
+    if (ytOpen || tvOpen) { try { N.tv(false, tvSvc || 'netflix', 0, 0); N.youtube(false, 0, 0); } catch (e) {} }   // they sit above the page
+    $('audList').innerHTML = '<div class="mnote">Asking the PC…</div>';
+    jsend(15, { a: 'audio_list' });
+  } else if (ytOpen || tvOpen) ytPlace();
+  $('audio').classList.toggle('show', on);
+}
+tap('bOut', () => audOpen(!$('audio').classList.contains('show')));
+tap('audClose', () => audOpen(false));
+$('audio').addEventListener('click', e => {
+  if (e.target === $('audio')) return audOpen(false);
+  const b = e.target.closest('[data-aud]');
+  if (!b || b.classList.contains('on')) return;
+  for (const x of document.querySelectorAll('#audList button')) x.classList.add('busy');
+  jsend(15, { a: 'audio_set', id: b.dataset.aud });
+});
 function openTv(svc) {                            // Netflix / Prime Video buttons
   if (tvOpen && tvSvc === svc) return tabShow(null);
   closeAll('tv');
@@ -1585,7 +1650,8 @@ function ago(t) {
   if (!t) return 'Never played';
   const d = (Date.now() / 1000 - t) / 86400;
   return d < 1 ? 'Played today' : d < 2 ? 'Played yesterday' : d < 30 ? `Played ${Math.floor(d)} days ago`
-    : d < 365 ? `Played ${Math.floor(d / 30)} months ago` : `Played ${Math.floor(d / 365)} y ago`;
+    : d < 60 ? 'Played a month ago' : d < 365 ? `Played ${Math.floor(d / 30)} months ago`
+    : d < 730 ? 'Played a year ago' : `Played ${Math.floor(d / 365)} years ago`;
 }
 function gb(bytes) { return bytes ? (bytes / 2 ** 30).toFixed(bytes > 10 * 2 ** 30 ? 0 : 1) + ' GB' : ''; }
 function renderGames() {
@@ -1651,6 +1717,7 @@ function padSvg(kind) {
 
 function onGames(m) {
   if (m.t === 'backup') return bkRestore(m);
+  if (m.t === 'audio') return audRender(m.devs || []);
   if (m.t === 'games') {
     gGames = (m.games || []).filter(g => g.src === 'steam');
     renderGames();

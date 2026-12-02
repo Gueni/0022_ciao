@@ -1,7 +1,7 @@
 # -*- mode: python ; coding: utf-8 -*-
 from PyInstaller.utils.hooks import collect_submodules
 
-hiddenimports = ['pystray._win32', 'websocket', 'games', 'steamlib', 'controllers', 'tv', 'pcinfo', 'backup']
+hiddenimports = ['pystray._win32', 'websocket', 'games', 'steamlib', 'controllers', 'tv', 'pcinfo', 'backup', 'audio']
 hiddenimports += collect_submodules('winrt')
 hiddenimports += collect_submodules('bleak')
 
